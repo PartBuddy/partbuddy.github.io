@@ -69,12 +69,14 @@ const markIcon = { yes: Check, no: X, part: Minus };
 
 // The produced films in src/assets/shots: hero-loop.{webm,mp4} plays silently in the hero stage,
 // hero.{webm,mp4} (the whole overview) opens in a dialog; hero-poster.jpg stands in for both.
-const videos = import.meta.glob<string>('../assets/shots/hero{,-loop}.{webm,mp4}', { eager: true, query: '?url', import: 'default' });
+// The German page takes the German cut (-de: German app and captions) and falls back to the English one.
+const videos = import.meta.glob<string>('../assets/shots/hero{,-loop}{,-de}.{webm,mp4}', { eager: true, query: '?url', import: 'default' });
 const video = (name: string) => Object.entries(videos).filter(([p]) => p.split('/').pop()!.startsWith(name + '.')).map(([p, src]) => ({ src, type: 'video/' + p.split('.').pop() })).sort((a) => (a.type === 'video/webm' ? -1 : 1));
-const posters = import.meta.glob<{ default: ImageMetadata }>('../assets/shots/hero-poster.jpg', { eager: true });
-const film = video('hero');
-const loop = video('hero-loop');
-const posterSrc = Object.values(posters)[0]?.default;
+const posters = import.meta.glob<{ default: ImageMetadata }>('../assets/shots/hero-poster{,-de}.jpg', { eager: true });
+const cut = (name: string) => (de && video(name + '-de').length ? video(name + '-de') : video(name));
+const film = cut('hero');
+const loop = cut('hero-loop');
+const posterSrc = ((de && posters['../assets/shots/hero-poster-de.jpg']) || posters['../assets/shots/hero-poster.jpg'])?.default;
 const poster = posterSrc && (await getImage({ src: posterSrc, width: Math.min(1300, posterSrc.width), format: 'webp', quality: 72 }));
 
 const title = de ? 'PartBuddy · Kostenloses KI-CAD für den 3D-Druck' : 'PartBuddy · Free AI CAD for 3D printing · Parts that fit';

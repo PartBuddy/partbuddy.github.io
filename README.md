@@ -56,7 +56,7 @@ private, optional); `SITE_REPO_TOKEN` in the app repository.
 - **Screenshots:** `pnpm site:shots` in the app repository renders them at 1440 × 900 @2x into
   `src/assets/shots/`. `scripts/crop-shots.mjs` cuts each one to the region in `src/data/crops.ts`
   before every build. Missing files render as marked placeholders.
-- **Hero films:** `hero-loop.webm`/`.mp4` (40 s, silent, seamless) plays in the hero stage, `hero.webm`/`.mp4` (the 1:32 overview, silent) opens in a dialog from "Watch the overview"; `hero-poster.jpg` is the poster of both. Recorded from release v0.3.18 with a scripted assistant (`werkzeuge/aufnahme/szenen/hero-0318.ts` in the marketing repo), cut with `video/scripts/hero0318_daten.py` there.
+- **Hero films:** `hero-loop.webm`/`.mp4` (40 s, silent, seamless) plays in the hero stage, `hero.webm`/`.mp4` (the 1:32 overview, silent; German 1:33) opens in a dialog from "Watch the overview"; `hero-poster.jpg` is the poster of both. The German page and press kit take `hero-loop-de`, `hero-de` and `hero-poster-de.jpg` (German app and captions) when they exist. Recorded from release v0.3.18 with a scripted assistant (`werkzeuge/aufnahme/szenen/hero-0318.ts [--sprache de]` in the marketing repo), cut with `video/scripts/hero0318_daten.py` there.
 - **Lighthouse on this server:** run Chrome with `--disable-gpu`. Without a GPU, headless Chrome
   waits up to 350 ms for its software GPU process, which shows up as about 1.5 s of blocking time.
 - **Dark only:** the site uses the `<name>-dark.png` shots and falls back to `<name>.png`.
