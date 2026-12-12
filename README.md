@@ -53,6 +53,6 @@ private, optional); `SITE_REPO_TOKEN` in the app repository.
 - **Dark only:** the site uses the `<name>-dark.png` shots and falls back to `<name>.png`.
 - **Logos:** `src/assets/logos/`, mapped by name in `src/components/Brand.astro`; a name in `worksWith`
   without a logo shows as text. Sources and licences in `THIRD-PARTY-NOTICES.md`.
-- **Social image:** `public/og.png` (1200 × 630) is rendered once from `clarify-dark.png`; redo it by hand when
-  the app looks different.
+- **Social image:** `public/og.png` (1200 × 630), built by `python scripts/make-og.py` (Pillow, NumPy) from
+  `clarify-dark.png`; rerun it after new screenshots when the app looks different.
 - No tracking, no cookies, no external requests, nothing stored in the browser.
