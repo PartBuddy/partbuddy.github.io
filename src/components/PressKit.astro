@@ -89,8 +89,9 @@ const shots = ['clarify', 'view', 'printready', 'motion', 'explode', 'plate', 'i
   .map((name, i) => ({ name, label: t.shots[i], url: shotUrl(name) }))
   .filter((s): s is { name: string; label: string; url: string } => !!s.url);
 
-const films = import.meta.glob<string>('../assets/shots/hero.mp4', { eager: true, query: '?url', import: 'default' });
-const film = Object.values(films)[0];
+// The German page offers the German cut of the overview, the English one otherwise.
+const films = import.meta.glob<string>('../assets/shots/hero{,-de}.mp4', { eager: true, query: '?url', import: 'default' });
+const film = (de && films['../assets/shots/hero-de.mp4']) || films['../assets/shots/hero.mp4'];
 
 const logos = [
   { file: 'partbuddy-logo.svg', also: 'partbuddy-logo.png' },
