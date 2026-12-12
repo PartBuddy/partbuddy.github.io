@@ -31,3 +31,9 @@ export const STARS: number | undefined = await fetch('https://api.github.com/rep
     console.warn(`[stars] ${(e as Error).message}; no star count`);
     return undefined;
   });
+
+// German "New in" card: site/whats-new.de.md of the app (synced), only for the version it names.
+import { parseNews } from './lib/releases';
+import whatsNewDe from './data/whats-new.de.md?raw';
+export const newsDe = (version: string) => (/^<!--\s*v([\w.-]+)\s*-->/.exec(whatsNewDe)?.[1] === version ? parseNews(whatsNewDe) : undefined);
+export const dateDe = (iso: string) => new Date(iso).toLocaleDateString('de-AT', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });

@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import { GOATCOUNTER_URL } from '../../config';
+---
+<Base title="Datenschutzerklärung · PartBuddy" description="Datenschutzerklärung der PartBuddy-Website und der Google-OAuth-App PartBuddy Marketing." lang="de" homePage="/de.html">
+  <div class="page">
+    <div class="wrap">
+    <article class="legal">
+      <header class="page-head"><p class="kicker">Datenschutz</p><h1>Datenschutzerklärung</h1></header>
+      <p class="mono muted">Stand: 9. November 2026</p>
+
+      <h2>Verantwortlicher</h2>
+      <p>Manuel Staggl, Österreich. Kontakt: <a href="mailto:partbuddy@gmx.at">partbuddy@gmx.at</a></p>
+
+      <h2>Diese Website</h2>
+      <p>{GOATCOUNTER_URL ? 'Diese Website verwendet keine Cookies. Sie zählt Besuche anonym, siehe unten.' : 'Diese Website verwendet keine Cookies, keine Analyse und kein Tracking.'} Sie wird auf GitHub Pages gehostet; GitHub verarbeitet die IP-Adresse der Besucher, um die Seiten auszuliefern und aus Sicherheitsgründen (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>). Rechtsgrundlage: berechtigtes Interesse am Betrieb der Website (Art. 6 Abs. 1 lit. f DSGVO).</p>
+      {GOATCOUNTER_URL && <>
+        <h2>Besucherzahlen (GoatCounter)</h2>
+        <p>Um zu sehen, wie viele Menschen die Website besuchen, woher sie kommen und wie viele auf den Download-Knopf klicken, zählen die Seiten Besuche mit <a href="https://www.goatcounter.com">GoatCounter</a>, einer Open-Source-Software, die der Betreiber auf seinem eigenen Server in Österreich unter {GOATCOUNTER_URL.replace('https://', '')} betreibt. Es ist kein Analysedienst eines Dritten beteiligt. Anfragen daran laufen über Cloudflare, Inc., das sie an den Server weiterleitet (<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>). Das Zählskript setzt keine Cookies und speichert nichts in deinem Browser.</p>
+        <p>GoatCounter behält nur Summen pro Tag oder Stunde: die Seite, die verweisende Website, Name und Version von Browser und Betriebssystem, die Bildschirmbreite, die Sprache und das aus der IP-Adresse abgeleitete Land, dazu die Zahl der Klicks auf den Download-Knopf. Um einen wiederholten Besuch zu erkennen, hält es bis zu acht Stunden lang eine Kombination aus IP-Adresse und Browserkennung im Arbeitsspeicher; IP-Adressen und die vollständige Browserkennung werden nie gespeichert. Rechtsgrundlage: berechtigtes Interesse daran zu wissen, wie die Website genutzt wird (Art. 6 Abs. 1 lit. f DSGVO). Wie GoatCounter Daten speichert: <a href="https://www.goatcounter.com/help/privacy">GoatCounter-Dokumentation</a>.</p>
+      </>}
+
+      <h2>PartBuddy Marketing (Google-OAuth-App)</h2>
+      <p>„PartBuddy Marketing“ ist ein internes Werkzeug, das nur der Betreiber nutzt, um seinen eigenen PartBuddy-YouTube-Kanal zu verwalten: Videos hochladen, Video- und Kanaldetails bearbeiten, Kommentare lesen und beantworten und Kanalstatistiken lesen. Es wird keinen anderen Nutzern angeboten.</p>
+      <ul>
+        <li>Es greift über die YouTube Data, Analytics und Reporting APIs auf YouTube-Daten des eigenen Kanals des Betreibers zu. Öffentliche Kommentare anderer YouTube-Nutzer auf diesem Kanal werden nur gelesen, um sie zu moderieren und zu beantworten.</li>
+        <li>Zugriffstokens und die abgerufenen Daten werden nur auf dem eigenen Computer des Betreibers gespeichert. Nichts wird verkauft, an Dritte weitergegeben oder für Werbung verwendet.</li>
+        <li>Der Zugriff kann jederzeit unter <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> widerrufen werden.</li>
+      </ul>
+      <p>Die Verwendung von Informationen, die die App von Google-APIs erhält, entspricht der <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, einschließlich der Anforderungen zur eingeschränkten Nutzung (Limited Use). YouTube-Daten unterliegen außerdem den <a href="https://www.youtube.com/t/terms">YouTube-Nutzungsbedingungen</a> und der <a href="https://policies.google.com/privacy">Google-Datenschutzerklärung</a>.</p>
+
+      <h2>Deine Rechte</h2>
+      <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Schreib an <a href="mailto:partbuddy@gmx.at">partbuddy@gmx.at</a>. Du kannst dich außerdem bei der österreichischen Datenschutzbehörde beschweren (<a href="https://www.dsb.gv.at">dsb.gv.at</a>).</p>
+    </article>
+    </div>
+  </div>
+</Base>

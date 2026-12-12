@@ -1,0 +1,57 @@
+---
+// Every release (/changelog.html, /de/changelog.html). The German page shows the German "New in"
+// of the release site/whats-new.de.md is written for; the change lists stay as the release notes say.
+import Base from '../layouts/Base.astro';
+import { releases, RELEASED, DOWNLOAD_URL, newsDe, dateDe } from '../config';
+import { Download } from '@lucide/astro';
+
+interface Props { lang: 'en' | 'de' }
+const de = Astro.props.lang === 'de';
+const t = de
+  ? { title: 'Changelog · PartBuddy', description: 'Jede Version von PartBuddy mit Datum und Änderungen.', h1: 'Jede Version, jede Änderung.', none: 'Noch keine Version. PartBuddy ist in Entwicklung; die erste Version erscheint hier.', download: 'herunterladen', news: 'Neu', notes: 'Die Neuheiten gibt es ab Version 0.3.18 auf Deutsch; ältere Neuheiten und die technischen Änderungslisten stammen aus den Versionshinweisen auf GitHub und sind englisch.', noNotes: 'Keine Hinweise.', onGithub: 'Version auf GitHub', empty: 'Folge der Entwicklung auf', emptyLink: 'YouTube, TikTok, Instagram oder Bluesky', emptyEnd: ', um von der ersten Version zu erfahren.' }
+  : { title: 'Changelog · PartBuddy', description: 'Every PartBuddy release with its date and changes.', h1: 'Every release, every change.', none: 'No release yet. PartBuddy is in development; the first release will appear here.', download: '', news: "What's new", notes: '', noNotes: 'No notes.', onGithub: 'Release on GitHub', empty: 'Follow the build on', emptyLink: 'YouTube, TikTok, Instagram or Bluesky', emptyEnd: ' to hear about the first release.' };
+const home = de ? '/de.html' : '/';
+// release-please's section titles; others stay as written.
+const sectionDe: Record<string, string> = { Features: 'Funktionen', 'Bug Fixes': 'Fehlerbehebungen', Performance: 'Leistung', 'Reverts': 'Zurückgenommen', Documentation: 'Dokumentation' };
+const sectionTitle = (s: string) => (de ? (sectionDe[s] ?? s) : s);
+const list = releases.map((r) => {
+  const german = de ? newsDe(r.version) : undefined;
+  return { ...r, news: german ?? r.news, newsLang: de && !german ? 'en' : undefined, dateLabel: de ? dateDe(r.date) : r.dateLabel };
+});
+---
+<Base title={t.title} description={t.description} lang={Astro.props.lang} homePage={de ? '/de.html' : undefined}>
+  <div class="page glow-top">
+    <div class="wrap">
+      <header class="page-head">
+        <p class="kicker">Changelog</p>
+        <h1>{t.h1}</h1>
+        <p>{RELEASED ? t.description : t.none}</p>
+        {t.notes && <p class="muted">{t.notes}</p>}
+        {RELEASED && <div class="ctas"><a class="btn btn-primary" href={DOWNLOAD_URL}><Download aria-hidden="true" />{de ? `${releases[0].version} ${t.download}` : `Download ${releases[0].version}`}</a></div>}
+      </header>
+      {RELEASED ? list.map((r) => (
+        <section class="release" id={`v${r.version}`} aria-labelledby={`h-${r.version}`}>
+          <div class="release-meta">
+            <h2 id={`h-${r.version}`}><a href={`#v${r.version}`}>{r.version}</a></h2>
+            <time datetime={r.date}>{r.dateLabel}</time>
+          </div>
+          <div class="release-body">
+            {r.news && (
+              <>
+                <h3>{t.news}</h3>
+                <ul lang={r.newsLang}>{r.news.items.map((i) => <li>{i.title && <strong>{i.title}: </strong>}{i.text}</li>)}</ul>
+              </>
+            )}
+            {r.sections.length ? r.sections.map((s) => (
+              <>
+                <h3>{sectionTitle(s.title)}</h3>
+                <ul lang="en">{s.items.map((i) => <li>{i}</li>)}</ul>
+              </>
+            )) : <p class="muted">{t.noNotes}</p>}
+            <p class="release-link"><a href={r.url}>{t.onGithub}</a></p>
+          </div>
+        </section>
+      )) : <p class="empty">{t.empty} <a class="link-arrow" href={`${home}#follow`}>{t.emptyLink}</a>{t.emptyEnd}</p>}
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,114 @@
+---
+// One landing page per search topic (src/data/landing.ts, German texts in landing.de.ts),
+// at /<slug>.html and /de/<slug>.html.
+import Base from '../layouts/Base.astro';
+import Shot from './Shot.astro';
+import { ArrowRight, Check, Download, Plus } from '@lucide/astro';
+import { RELEASED, DOWNLOAD_URL, SITE_URL } from '../config';
+import type { Landing } from '../data/landing';
+import { landingIn } from '../data/landing.de';
+
+interface Props { page: Landing; lang: 'en' | 'de' }
+const { lang } = Astro.props;
+const de = lang === 'de';
+const page = landingIn(Astro.props.page.slug, lang)!;
+const href = (slug: string) => (de ? `/de/${slug}.html` : `/${slug}.html`);
+const related = page.related.map((s) => landingIn(s, lang)).filter((l): l is Landing => !!l);
+const t = de
+  ? { download: 'Für Windows herunterladen', how: 'So funktioniert’s', and: 'und PartBuddy', scroll: 'Vergleichstabelle, seitlich scrollbar', faq: 'Fragen', costQ: 'Was kostet PartBuddy?', costA: 'Nichts. Es ist kostenlos und quelloffen unter GPL-3.0. Der Assistent läuft mit einem Abo, das du schon hast, oder mit einem lokalen Modell.', next: 'Dein nächstes Teil beginnt mit einem Satz.', more: 'Mehr über PartBuddy', sources: 'Quellen' }
+  : { download: 'Download for Windows', how: 'See how it works', and: 'and PartBuddy', scroll: 'Comparison table, scrolls sideways', faq: 'Questions', costQ: 'What does PartBuddy cost?', costA: 'Nothing. It is free and open source under GPL-3.0. The assistant runs on a plan you already have or on a local model.', next: 'Your next part starts with a sentence.', more: 'More about PartBuddy', sources: 'Sources' };
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      name: page.title,
+      description: page.description,
+      inLanguage: lang,
+      url: `${SITE_URL}${href(page.slug)}`,
+      about: { '@type': 'SoftwareApplication', name: 'PartBuddy', applicationCategory: 'DesignApplication', operatingSystem: 'Windows', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, url: `${SITE_URL}${de ? '/de.html' : '/'}` },
+    },
+    { '@type': 'FAQPage', mainEntity: page.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ],
+};
+---
+<Base title={page.title} description={page.description} jsonLd={jsonLd} lang={lang} homePage={de ? '/de.html' : undefined}>
+  <div class="page glow-top">
+    <div class="wrap">
+      <header class="page-head">
+        <p class="kicker">{page.kicker}</p>
+        <h1>{page.h1}</h1>
+        <p>{page.lead}</p>
+        <div class="ctas">
+          {RELEASED && <a class="btn btn-primary" href={DOWNLOAD_URL} data-goatcounter-click={`download-${page.slug}`}><Download aria-hidden="true" />{t.download}</a>}
+          <a class="btn" href={de ? '/de.html#product' : '/#product'}>{t.how}<ArrowRight aria-hidden="true" /></a>
+        </div>
+      </header>
+
+      {page.compare && (
+        <section class="vs-wrap" aria-labelledby="vs-title">
+          <h2 id="vs-title">{page.compare.them} {t.and}</h2>
+          <div class="compare-scroll" tabindex="0" role="region" aria-label={t.scroll}>
+            <table class="compare vs">
+              <thead><tr><td></td><th scope="col">{page.compare.them}</th><th scope="col" class="is-us">PartBuddy</th></tr></thead>
+              <tbody>{page.compare.rows.map(([label, them, us]) => <tr><th scope="row">{label}</th><td>{them}</td><td class="is-us">{us}</td></tr>)}</tbody>
+            </table>
+          </div>
+          {page.footnote && <p class="compare-foot">{page.footnote}</p>}
+        </section>
+      )}
+
+      <div class="chapters landing">
+        {page.sections.map((s, i) => (
+          <article class="chapter" aria-labelledby={`s-${i}`}>
+            <div class="chapter-text reveal">
+              <h2 id={`s-${i}`}>{s.title}</h2>
+              <p>{s.text}</p>
+              {s.points && <ul class="points">{s.points.map((p) => <li><Check aria-hidden="true" />{p}</li>)}</ul>}
+            </div>
+            <div class="chapter-shot reveal">
+              <Shot name={s.shot} alt={s.alt} sizes="(min-width: 1200px) 760px, (min-width: 960px) 60vw, 100vw" />
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <section class="section section-alt" aria-labelledby="faq-title">
+    <div class="wrap faq-wrap">
+      <h2 id="faq-title">{t.faq}</h2>
+      <div class="faq">
+        {page.faq.map((f) => (
+          <details>
+            <summary>{f.q}<Plus aria-hidden="true" /></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+        <details>
+          <summary>{t.costQ}<Plus aria-hidden="true" /></summary>
+          <p>{t.costA}</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="next-title">
+    <div class="wrap">
+      <h2 id="next-title">{t.next}</h2>
+      {RELEASED && <div class="ctas"><a class="btn btn-primary btn-lg" href={DOWNLOAD_URL} data-goatcounter-click={`download-${page.slug}`}><Download aria-hidden="true" />{t.download}</a></div>}
+      {related.length > 0 && (
+        <nav class="related" aria-label={t.more}>
+          <ul>{related.map((r) => <li><a class="link-arrow" href={href(r.slug)}>{r.kicker}<ArrowRight aria-hidden="true" /></a></li>)}</ul>
+        </nav>
+      )}
+      {page.sources && (
+        <div class="sources">
+          <h3>{t.sources}</h3>
+          <ul>{page.sources.map((s) => <li><a href={s.url} rel="nofollow">{s.label}</a></li>)}</ul>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>

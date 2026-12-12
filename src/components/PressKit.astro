@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import Shot from './Shot.astro';
 import Brand from './Brand.astro';
 import { Download } from '@lucide/astro';
-import { RELEASED, DOWNLOAD_URL, MAC_URL, REPO_URL, latest } from '../config';
+import { RELEASED, DOWNLOAD_URL, MAC_URL, REPO_URL, latest, dateDe } from '../config';
 import { channels, SOLIDCRAFT } from '../data/site';
 
 interface Props { lang: 'en' | 'de' }
@@ -43,7 +43,7 @@ const t = de
         ['Was es ist', 'Eine Desktop-CAD-App für den FDM-3D-Druck mit KI-Assistent'],
         ['Preis und Lizenz', 'Kostenlos, quelloffen unter GPL-3.0'],
         ['Plattformen', MAC_URL ? 'Windows; eine experimentelle Testversion für macOS' : 'Windows'],
-        ...(latest ? [['Aktuelle Version', `${latest.version}, ${latest.dateLabel}`]] : []),
+        ...(latest ? [['Aktuelle Version', `${latest.version}, ${dateDe(latest.date)}`]] : []),
         ['CAD-Engine', `SolidCraft ${SOLIDCRAFT.version} (kostenlos, separat installiert)`],
         ['KI', 'Claude (Claude Code), ChatGPT, GitHub Copilot oder ein API-Schlüssel über OpenCode, oder ein lokales Modell (Ollama, LM Studio, vLLM)'],
         ['Exporte', 'STEP, 3MF, STL; öffnet in Bambu Studio und OrcaSlicer'],

@@ -44,7 +44,7 @@ export function parseNews(body: string | null): News | undefined {
   let shot: string | undefined;
   let inside = false;
   for (const line of (body ?? '').split(/\r?\n/)) {
-    if (/^#{1,6}\s|^---/.test(line)) inside = /^##\s+What's new\s*$/i.test(line);
+    if (/^#{1,6}\s|^---/.test(line)) inside = /^##\s+(What's new|Neu)\s*$/i.test(line);
     else if (inside) {
       shot ??= /<!--\s*shot:\s*([\w-]+)\s*-->/.exec(line)?.[1];
       const bullet = /^\s*[-*]\s+(.+)/.exec(line)?.[1];

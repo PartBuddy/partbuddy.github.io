@@ -48,3 +48,21 @@ export const compare: { intro: string; columns: string[]; rows: { label: string;
   ],
   footnote: 'Typical for each kind of tool; single products differ.',
 };
+
+// German twin of compare: same rows and marks, German words.
+export const compareDe: typeof compare = {
+  intro: 'Heute gibt es vier übliche Wege zu einem funktionalen Druckteil. Jeder löst einen Teil der Aufgabe.',
+  columns: ['Klassisches CAD', 'Text-zu-3D-Generator', 'Chatbot, der CAD-Code schreibt', 'Chatbot mit SolidCraft verbunden', 'PartBuddy'],
+  rows: [
+    { label: 'Exakte, änderbare Geometrie (STEP)', cells: [['yes'], ['no', 'Netz'], ['yes', 'Als Code'], ['yes', 'Gleiche Engine'], ['yes', 'Mit vollständigem Verlauf']] },
+    { label: 'Das Teil in Worten beschreiben', cells: [['no'], ['yes'], ['yes'], ['yes'], ['yes', 'Oder mit Skizze oder Foto']] },
+    { label: 'Fragt nach Lasten, Passungen und echten Maßen', cells: [['no', 'Du entscheidest allein'], ['no'], ['part', 'Wenn du darum bittest'], ['part', 'Wenn du darum bittest'], ['yes', 'Bevor er baut']] },
+    { label: 'ISO-Schrauben, Einschmelzmuttern und Passungen eingebaut', cells: [['part', 'Bibliotheken, von Hand'], ['no'], ['part', 'Wenn er sie kennt'], ['part', 'Wenn er sie kennt'], ['yes', 'Je Material bemessen']] },
+    { label: 'Gegen deinen Drucker geprüft', cells: [['part', 'Erweiterungen'], ['no'], ['no'], ['no'], ['yes', 'Nach jeder Änderung']] },
+    { label: 'Jeden Schritt in 3D sehen und ändern', cells: [['yes'], ['no'], ['part', 'Nach jedem Lauf'], ['part', 'Flächen in Worten benannt'], ['yes', 'Fläche anklicken, in Worten fragen']] },
+    { label: 'Auch von Hand gestalten', cells: [['yes'], ['no'], ['part', 'Den Code ändern'], ['yes', 'Im SolidCraft-Fenster'], ['yes', 'Spiegeln, Muster, Verschieben im selben Modell']] },
+    { label: 'Schlägt den nächsten Schritt vor, behebt, was die Prüfung findet', cells: [['no'], ['no'], ['no'], ['no'], ['yes', 'Arbeitet die Druckprüfung ab']] },
+    { label: 'Notizen am Modell', cells: [['part', 'Kommentare, für Menschen'], ['no'], ['no'], ['no'], ['yes', 'Der Assistent liest sie']] },
+  ],
+  footnote: 'Typisch für die jeweilige Art von Werkzeug; einzelne Produkte unterscheiden sich.',
+};

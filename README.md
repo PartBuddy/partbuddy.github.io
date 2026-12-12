@@ -30,8 +30,17 @@ Positioning copy that is not a product fact stays here: `src/data/compare.ts` (c
 `src/data/site.ts` (hero claim, channels, Ko-fi), FAQ in `src/pages/index.astro`.
 Landing pages per search topic and the "alternative to …" pages are `src/data/landing.ts`
 (one entry = one page `/<slug>.html`, linked from the footer and the sitemap; claims about other products
-carry their sources, recheck them when those products change their plans). The German homepage
-`src/pages/de.astro` has its own copy: bring it along when the product facts change.
+carry their sources, recheck them when those products change their plans).
+
+**Every page exists in English and German** (Manuel, 12.12.2026). German pages live under `/de/`, the German
+homepage is `/de.html`; `src/layouts/Base.astro` lists the pairs (header switch, footer, hreflang), a German
+browser arriving at `/` from outside is sent to `/de.html`. Where the German words live:
+- product facts: `src/data/site-content.de.json` and the "New in" card `src/data/whats-new.de.md`, both synced
+  from the app repository like the English ones (its `tools/site-sync.mjs check` keeps them in step);
+- homepage, changelog and press page: the dicts in `src/components/Home.astro`, `Changelog.astro`,
+  `PressKit.astro`; hero in `src/data/site.ts`, comparison in `src/data/compare.ts` (`compareDe`);
+- landing pages: `src/data/landing.de.ts` (a new landing page needs its German entry there);
+- legal pages: `src/pages/de/datenschutz.astro`, `src/pages/de/impressum.astro` next to the English ones.
 
 Test a release locally:
 

@@ -3,6 +3,7 @@
 // request of its site-sync workflow. Edit them there, not here. The type below makes
 // `astro check` fail when the synced file is missing a field.
 import content from './site-content.json';
+import contentDe from './site-content.de.json';
 
 type Titled = { title: string; text: string };
 type SiteContent = {
@@ -22,10 +23,16 @@ type SiteContent = {
   roadmap: { today: string[]; next: string[]; later: string[] };
 };
 const c: SiteContent = content;
+// The German twin (site/site-content.de.json in the app repository, same structure, checked there).
+const cDe: SiteContent = contentDe;
 
+export type Lang = 'en' | 'de';
 export const { worksWith, chapters, standards, bento, models, roadmap } = c;
 // The app's privacy facts plus one about this website.
 export const privacy: Titled[] = [...c.privacy, { title: 'No cookies here either', text: 'This website sets no cookies. It only counts visits anonymously, on the maker’s own server.' }];
+const privacyDe: Titled[] = [...cDe.privacy, { title: 'Auch hier keine Cookies', text: 'Diese Website setzt keine Cookies. Sie zählt Besuche nur anonym, auf dem eigenen Server des Entwicklers.' }];
+// All facts in one language.
+export const factsFor = (lang: Lang) => (lang === 'de' ? { ...cDe, privacy: privacyDe } : { ...c, privacy });
 
 // Website-only content: positioning, not product facts.
 export const hero = {
@@ -33,6 +40,12 @@ export const hero = {
   kicker: 'CAD that asks before it builds',
   sub: 'Describe the part you need, or shape it yourself. PartBuddy asks what matters, builds real, editable CAD while you watch, and checks it against your printer before you slice.',
   fine: 'Free · For Windows · Your Claude, ChatGPT or Copilot plan, or a local model',
+};
+export const heroDe: typeof hero = {
+  title: ['Teile, die passen.', 'Beim ersten Druck.'],
+  kicker: 'CAD, das fragt, bevor es baut',
+  sub: 'Beschreib das Teil, das du brauchst, oder gestalte es selbst. PartBuddy fragt, was wichtig ist, baut echtes, änderbares CAD, während du zusiehst, und prüft es gegen deinen Drucker, bevor du slicest.',
+  fine: 'Kostenlos · Für Windows · Dein Claude-, ChatGPT- oder Copilot-Abo oder ein lokales Modell',
 };
 export const channels = [
   { name: 'YouTube', handle: '@PartBuddy', url: 'https://www.youtube.com/@PartBuddy' },
