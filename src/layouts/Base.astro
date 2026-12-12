@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { RELEASED, SITE_URL, DOWNLOAD_URL, GOATCOUNTER_URL, REPO_URL, STARS } from '../config';
 import { channels, KOFI_URL } from '../data/site';
 import Brand from '../components/Brand.astro';
+import { features, alternatives } from '../data/landing';
 
 interface Props {
   title: string;
@@ -10,15 +11,25 @@ interface Props {
   lang?: string;
   jsonLd?: object;
   noindex?: boolean;
+  // The page the section links (#product, #faq …) belong to: the English or the German homepage.
+  homePage?: string;
 }
-const { title, description, lang = 'en', jsonLd, noindex = false } = Astro.props;
+const { title, description, lang = 'en', jsonLd, noindex = false, homePage } = Astro.props;
+const de = lang === 'de';
+// Chrome in German on German pages, English everywhere else.
+const t = de
+  ? { skip: 'Zum Inhalt', product: 'Produkt', compare: 'Vergleich', faq: 'Fragen', support: 'Unterstützen', download: 'Herunterladen', follow: 'Folgen', legal: 'Rechtliches', features: 'Funktionen', useCases: 'Anwendungen', alternatives: 'Alternativen', privacy: 'Datenschutz', signing: 'Code-Signatur', imprint: 'Impressum', about: 'Freies CAD für den FDM-Druck, mit einem Assistenten, der fragt, bevor er baut. Öffentlich entwickelt in Österreich.', free: 'Frei und quelloffen unter GPL-3.0.', counts: 'Keine Cookies. Anonyme Besucherzählung mit GoatCounter.', noCounts: 'Keine Cookies, kein Tracking, nichts von fremden Servern.' }
+  : { skip: 'Skip to content', product: 'Product', compare: 'Compare', faq: 'FAQ', support: 'Support', download: 'Download', follow: 'Follow', legal: 'Legal', features: 'Features', useCases: 'Use cases', alternatives: 'Alternatives', privacy: 'Privacy policy', signing: 'Code signing policy', imprint: 'Imprint', about: 'Free CAD for FDM printing, with an assistant that asks before it builds. Built in public in Austria.', free: 'Free and open source under GPL-3.0.', counts: 'No cookies. Anonymous visitor counts through GoatCounter.', noCounts: 'No cookies, no tracking, nothing loaded from other servers.' };
 const canonical = new URL(Astro.url.pathname.replace(/index(\.html)?$/, ''), SITE_URL).href;
 const image = `${SITE_URL}/og.png`;
 const home = import.meta.env.BASE_URL;
 // On the homepage the section links stay on the page; elsewhere they lead back to it.
-const onHome = Astro.url.pathname === home || Astro.url.pathname === `${home}index.html`;
-const to = (hash: string) => (onHome ? hash : `${home}${hash}`);
-const cta = RELEASED ? { href: DOWNLOAD_URL, label: 'Download' } : { href: to('#follow'), label: 'Follow the build' };
+const homeHref = homePage ?? home;
+const onHome = homePage ? Astro.url.pathname === homePage : Astro.url.pathname === home || Astro.url.pathname === `${home}index.html`;
+const to = (hash: string) => (onHome ? hash : `${homeHref}${hash}`);
+// The English and the German homepage point at each other.
+const isHome = ['/', '/index.html', '/de.html'].includes(Astro.url.pathname);
+const cta = RELEASED ? { href: DOWNLOAD_URL, label: t.download } : { href: to('#follow'), label: 'Follow the build' };
 ---
 <!doctype html>
 <html lang={lang}>
@@ -29,6 +40,7 @@ const cta = RELEASED ? { href: DOWNLOAD_URL, label: 'Download' } : { href: to('#
   <meta name="description" content={description} />
   {!noindex && <link rel="canonical" href={canonical} />}
   {noindex && <meta name="robots" content="noindex" />}
+  {isHome && <><link rel="alternate" hreflang="en" href={`${SITE_URL}/`} /><link rel="alternate" hreflang="de" href={`${SITE_URL}/de.html`} /><link rel="alternate" hreflang="x-default" href={`${SITE_URL}/`} /></>}
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#08090b" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -48,19 +60,19 @@ const cta = RELEASED ? { href: DOWNLOAD_URL, label: 'Download' } : { href: to('#
   {GOATCOUNTER_URL && <script is:inline async src={`${GOATCOUNTER_URL}/count.js`} data-goatcounter={`${GOATCOUNTER_URL}/count`}></script>}
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main">{t.skip}</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href={home} aria-label="PartBuddy home">
+      <a class="brand" href={homeHref} aria-label="PartBuddy home">
         <img src="/logo-inverse.svg" alt="PartBuddy" width="103" height="24" />
       </a>
       <nav class="nav" aria-label="Main">
-        <a href={to('#product')}>Product</a>
-        <a href={to('#compare')}>Compare</a>
+        <a href={to('#product')}>{t.product}</a>
+        <a href={to('#compare')}>{t.compare}</a>
         <a href="/changelog.html">Changelog</a>
-        <a href={to('#faq')}>FAQ</a>
+        <a href={to('#faq')}>{t.faq}</a>
         <a class="nav-icon" href={REPO_URL} data-goatcounter-click="star-header"><Brand name="GitHub" />Star{STARS !== undefined && <span class="stars">{STARS}</span>}</a>
-        <a class="nav-icon nav-kofi" href={KOFI_URL}><Brand name="Ko-fi" />Support</a>
+        <a class="nav-icon nav-kofi" href={KOFI_URL}><Brand name="Ko-fi" />{t.support}</a>
       </nav>
       <a class="btn btn-sm" href={cta.href} data-goatcounter-click={RELEASED ? 'download-windows' : undefined}>{cta.label}</a>
     </div>
@@ -75,19 +87,28 @@ const cta = RELEASED ? { href: DOWNLOAD_URL, label: 'Download' } : { href: to('#
       <div class="footer-grid">
         <div class="footer-brand">
           <img src="/logo-inverse.svg" alt="PartBuddy" width="94" height="22" loading="lazy" />
-          <p>Free CAD for FDM printing, with an assistant that asks before it builds. Built in public in Austria.</p>
+          <p>{t.about}</p>
         </div>
         <nav aria-labelledby="f-product">
-          <h2 id="f-product">Product</h2>
+          <h2 id="f-product">{t.product}</h2>
           <ul>
-            <li><a href={to('#product')}>Features</a></li>
-            <li><a href={to('#compare')}>Compare</a></li>
+            <li><a href={to('#product')}>{t.features}</a></li>
+            <li><a href={to('#compare')}>{t.compare}</a></li>
             <li><a href="/changelog.html">Changelog</a></li>
-            <li><a href={to('#faq')}>FAQ</a></li>
+            <li><a href={to('#faq')}>{t.faq}</a></li>
+            <li>{de ? <a href="/" hreflang="en" lang="en">English</a> : <a href="/de.html" hreflang="de" lang="de">Deutsch</a>}</li>
           </ul>
         </nav>
+        <nav aria-labelledby="f-uses">
+          <h2 id="f-uses">{t.useCases}</h2>
+          <ul>{features.map((l) => <li><a href={`/${l.slug}.html`}>{l.kicker}</a></li>)}</ul>
+        </nav>
+        <nav aria-labelledby="f-alt">
+          <h2 id="f-alt">{t.alternatives}</h2>
+          <ul>{alternatives.map((l) => <li><a href={`/${l.slug}.html`}>{l.kicker}</a></li>)}</ul>
+        </nav>
         <nav aria-labelledby="f-follow">
-          <h2 id="f-follow">Follow</h2>
+          <h2 id="f-follow">{t.follow}</h2>
           <ul>
             <li><a href={REPO_URL}><Brand name="GitHub" />GitHub</a></li>
             {channels.map((c) => <li><a href={c.url} rel="me"><Brand name={c.name} />{c.name}</a></li>)}
@@ -95,17 +116,17 @@ const cta = RELEASED ? { href: DOWNLOAD_URL, label: 'Download' } : { href: to('#
           </ul>
         </nav>
         <nav aria-labelledby="f-legal">
-          <h2 id="f-legal">Legal</h2>
+          <h2 id="f-legal">{t.legal}</h2>
           <ul>
-            <li><a href="/privacy.html">Privacy policy</a></li>
-            <li><a href="https://github.com/PartBuddy/partbuddy/blob/main/docs/code-signing-policy.md">Code signing policy</a></li>
-            <li><a href="/imprint.html">Imprint</a></li>
+            <li><a href="/privacy.html">{t.privacy}</a></li>
+            <li><a href="https://github.com/PartBuddy/partbuddy/blob/main/docs/code-signing-policy.md">{t.signing}</a></li>
+            <li><a href="/imprint.html">{t.imprint}</a></li>
           </ul>
         </nav>
       </div>
       <div class="footer-base">
-        <span>{RELEASED ? 'Free and open source under GPL-3.0.' : 'Free. In development.'}</span>
-        <span>{GOATCOUNTER_URL ? 'No cookies. Anonymous visitor counts through GoatCounter.' : 'No cookies, no tracking, nothing loaded from other servers.'}</span>
+        <span>{RELEASED ? t.free : 'Free. In development.'}</span>
+        <span>{GOATCOUNTER_URL ? t.counts : t.noCounts}</span>
       </div>
     </div>
   </footer>
