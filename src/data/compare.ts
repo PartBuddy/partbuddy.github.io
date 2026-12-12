@@ -34,6 +34,14 @@ export const compare: { intro: string; columns: string[]; rows: { label: string;
       cells: [['yes'], ['no'], ['part', 'After each run'], ['part', 'Faces named in words'], ['yes', 'Click a face, ask in words']],
     },
     {
+      label: 'Shape it by hand too',
+      cells: [['yes'], ['no'], ['part', 'Edit the code'], ['yes', 'In SolidCraft’s window'], ['yes', 'Mirror, pattern, move, in the same model']],
+    },
+    {
+      label: 'Suggests the next step, fixes what the check finds',
+      cells: [['no'], ['no'], ['no'], ['no'], ['yes', 'Works off the print check']],
+    },
+    {
       label: 'Notes pinned to the model',
       cells: [['part', 'Comments, for people'], ['no'], ['no'], ['no'], ['yes', 'The assistant reads them']],
     },
