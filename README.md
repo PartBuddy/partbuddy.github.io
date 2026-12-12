@@ -28,6 +28,10 @@ Nothing here is edited by hand for a release. The app repository `PartBuddy/part
 
 Positioning copy that is not a product fact stays here: `src/data/compare.ts` (comparison),
 `src/data/site.ts` (hero claim, channels, Ko-fi), FAQ in `src/pages/index.astro`.
+Landing pages per search topic and the "alternative to …" pages are `src/data/landing.ts`
+(one entry = one page `/<slug>.html`, linked from the footer and the sitemap; claims about other products
+carry their sources, recheck them when those products change their plans). The German homepage
+`src/pages/de.astro` has its own copy: bring it along when the product facts change.
 
 Test a release locally:
 
