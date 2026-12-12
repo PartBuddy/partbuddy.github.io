@@ -18,8 +18,8 @@ const { title, description, lang = 'en', jsonLd, noindex = false, homePage } = A
 const de = lang === 'de';
 // Chrome in German on German pages, English everywhere else.
 const t = de
-  ? { skip: 'Zum Inhalt', product: 'Produkt', compare: 'Vergleich', faq: 'Fragen', support: 'Unterstützen', download: 'Herunterladen', follow: 'Folgen', legal: 'Rechtliches', features: 'Funktionen', useCases: 'Anwendungen', alternatives: 'Alternativen', privacy: 'Datenschutz', press: 'Presse und Creator', signing: 'Code-Signatur', imprint: 'Impressum', about: 'Freies CAD für den FDM-Druck, mit einem Assistenten, der fragt, bevor er baut. Öffentlich entwickelt in Österreich.', free: 'Frei und quelloffen unter GPL-3.0.', counts: 'Keine Cookies. Anonyme Besucherzählung mit GoatCounter.', noCounts: 'Keine Cookies, kein Tracking, nichts von fremden Servern.' }
-  : { skip: 'Skip to content', product: 'Product', compare: 'Compare', faq: 'FAQ', support: 'Support', download: 'Download', follow: 'Follow', legal: 'Legal', features: 'Features', useCases: 'Use cases', alternatives: 'Alternatives', privacy: 'Privacy policy', press: 'Press and creators', signing: 'Code signing policy', imprint: 'Imprint', about: 'Free CAD for FDM printing, with an assistant that asks before it builds. Built in public in Austria.', free: 'Free and open source under GPL-3.0.', counts: 'No cookies. Anonymous visitor counts through GoatCounter.', noCounts: 'No cookies, no tracking, nothing loaded from other servers.' };
+  ? { skip: 'Zum Inhalt', product: 'Produkt', compare: 'Vergleich', faq: 'Fragen', support: 'Unterstützen', download: 'Herunterladen', follow: 'Folgen', legal: 'Rechtliches', features: 'Funktionen', useCases: 'Anwendungen', alternatives: 'Alternativen', privacy: 'Datenschutz', press: 'Presse und Creator', imprint: 'Impressum', about: 'Freies CAD für den FDM-Druck, mit einem Assistenten, der fragt, bevor er baut. Öffentlich entwickelt in Österreich.', free: 'Frei und quelloffen unter GPL-3.0.', counts: 'Keine Cookies. Anonyme Besucherzählung mit GoatCounter.', noCounts: 'Keine Cookies, kein Tracking, nichts von fremden Servern.' }
+  : { skip: 'Skip to content', product: 'Product', compare: 'Compare', faq: 'FAQ', support: 'Support', download: 'Download', follow: 'Follow', legal: 'Legal', features: 'Features', useCases: 'Use cases', alternatives: 'Alternatives', privacy: 'Privacy policy', press: 'Press and creators', imprint: 'Imprint', about: 'Free CAD for FDM printing, with an assistant that asks before it builds. Built in public in Austria.', free: 'Free and open source under GPL-3.0.', counts: 'No cookies. Anonymous visitor counts through GoatCounter.', noCounts: 'No cookies, no tracking, nothing loaded from other servers.' };
 const canonical = new URL(Astro.url.pathname.replace(/index(\.html)?$/, ''), SITE_URL).href;
 const image = `${SITE_URL}/og.png`;
 const home = import.meta.env.BASE_URL;
@@ -136,7 +136,6 @@ const cta = RELEASED ? { href: DOWNLOAD_URL, label: t.download } : { href: to('#
           <h2 id="f-legal">{t.legal}</h2>
           <ul>
             <li><a href="/privacy.html">{t.privacy}</a></li>
-            <li><a href="https://github.com/PartBuddy/partbuddy/blob/main/docs/code-signing-policy.md">{t.signing}</a></li>
             <li><a href="/imprint.html">{t.imprint}</a></li>
           </ul>
         </nav>
