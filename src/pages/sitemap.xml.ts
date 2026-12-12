@@ -3,7 +3,9 @@ import type { APIRoute } from 'astro';
 import { SITE_URL } from '../config';
 import { landings } from '../data/landing';
 
-const paths = ['/', '/de.html', '/changelog.html', '/press.html', '/presse.html', ...landings.map((l) => `/${l.slug}.html`), '/privacy.html', '/imprint.html'];
+const en = ['/', '/changelog.html', '/press.html', ...landings.map((l) => `/${l.slug}.html`), '/privacy.html', '/imprint.html'];
+const de = ['/de.html', '/de/changelog.html', '/de/presse.html', ...landings.map((l) => `/de/${l.slug}.html`), '/de/datenschutz.html', '/de/impressum.html'];
+const paths = [...en, ...de];
 
 export const GET: APIRoute = () =>
   new Response(

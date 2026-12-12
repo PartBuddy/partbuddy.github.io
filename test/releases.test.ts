@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { parseReleases, type RawRelease } from '../src/lib/releases.ts';
+import { parseNews, parseReleases, type RawRelease } from '../src/lib/releases.ts';
 
 test('release-please notes become versions, sections and a download link', async () => {
   const raw = JSON.parse(await readFile('test/fixtures/releases.json', 'utf8')) as RawRelease[];
@@ -45,4 +45,10 @@ test('the site leaves out docs, CI and prototype work', () => {
   const body = '### Features\n\n* **desktop:** added Y\n* **prototype:** dummy\n\n### Documentation\n\n* add README\n\n### Continuous Integration\n\n* add workflows';
   const [r] = parseReleases([{ tag_name: 'v1.0.0', published_at: '2026-11-08T00:00:00Z', html_url: 'u', body }]);
   assert.deepEqual(r.sections, [{ title: 'Features', items: ['desktop: added Y'] }]);
+});
+
+test('the German what-s-new file (## Neu) parses like the English section', () => {
+  const news = parseNews('<!-- v0.3.18 -->\n## Neu\n\n- **Selbst gestalten:** spiegeln und drehen.\n');
+  assert.equal(news?.headline, 'Selbst gestalten');
+  assert.equal(news?.items[0].text, 'Spiegeln und drehen.');
 });

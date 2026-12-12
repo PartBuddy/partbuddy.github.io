@@ -1,0 +1,420 @@
+---
+import Base from '../layouts/Base.astro';
+import Shot from '../components/Shot.astro';
+import Brand from '../components/Brand.astro';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { ArrowRight, ArrowUpRight, Download, Plus, Check, X, Minus, FolderLock, Cpu, EyeOff, Play, Pause, Star } from '@lucide/astro';
+import { RELEASED, SITE_URL, DOWNLOAD_URL, MAC_URL, REPO_URL, STARS, latest, newsDe, dateDe } from '../config';
+import { channels, KOFI_URL, SOLIDCRAFT, hero as heroEn, heroDe, factsFor, chapters as chaptersEn, type Lang } from '../data/site';
+import { compare as compareEn, compareDe } from '../data/compare';
+
+// The homepage in English (/) and German (/de.html): same sections, words from the dicts below,
+// product facts from site-content.json or its German twin.
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const de = lang === 'de';
+const { worksWith, chapters, standards, bento, privacy, models, roadmap: status } = factsFor(lang);
+const hero = de ? heroDe : heroEn;
+const compare = de ? compareDe : compareEn;
+const home = de ? '/de.html' : '/';
+const changelog = de ? '/de/changelog.html' : '/changelog.html';
+// The German card only when site/whats-new.de.md is written for this release; else the English one.
+const news = latest && (de ? newsDe(latest.version) ?? latest.news : latest.news);
+const dateLabel = latest && (de ? dateDe(latest.date) : latest.dateLabel);
+const t = de
+  ? {
+      newIn: 'Neu in', released: 'Veröffentlicht', building: 'In Entwicklung · Öffentlich gebaut',
+      download: 'Für Windows herunterladen', watch: 'Überblick ansehen', how: 'So funktioniert’s', follow: 'Der Entwicklung folgen',
+      macBuild: 'macOS-Testversion', needs: 'Braucht die kostenlose CAD-Engine',
+      loopLabel: 'PartBuddy in 40 Sekunden: eine Idee, eine Vorlage, änderbares CAD, bewegliche Teile und die Druckprüfung',
+      pause: 'Video anhalten', play: 'Video abspielen',
+      clarifyAlt: 'Das PartBuddy-Fenster: Parameter, ein Gehäuse um eine Platine in der 3D-Ansicht und der Assistent fragt, wie der Deckel halten soll',
+      worksWith: 'Arbeitet mit', isOut: (v: string) => 'PartBuddy ' + v + ' ist da.', get: (v: string) => v + ' holen', allChanges: 'Alle Änderungen',
+      howKicker: 'So funktioniert’s', howTitle: 'Vom Satz aufs Druckbett.', howText: 'Eine Arbeitsfläche, vier Schritte. Alles, was du siehst, ist die App, wie sie heute ist.',
+      fitsH: 'Passungen je Material · Spiel je Seite, mm', fitsCols: ['Material', 'Klemmen', 'Stecken', 'Gleiten', 'Drehen', 'Überhang'],
+      fitsNote: 'Die Vorgaben. Dein Drucker- und Materialprofil ändert sie.', fastenersH: 'Schrauben, Muttern und Gewindeeinsätze', insert: 'Einsatz', supportFreeH: 'Konstruiert für den Druck ohne Stützen',
+      benchKicker: 'Arbeitsfläche', benchTitle: 'Alles andere auf der Werkbank.', benchText: 'Was du von einer CAD-Arbeitsfläche erwartest, gebaut für Maker.',
+      compareKicker: 'Vergleich', compareTitle: 'Warum nicht einfach …', compareScroll: 'Vergleichstabelle, seitlich scrollbar', marks: { yes: 'Ja', no: 'Nein', part: 'Teilweise' },
+      privacyKicker: 'Datenschutz', privacyTitle: 'Deins, von Anfang bis Ende.', standing: 'Wo PartBuddy steht',
+      today: 'Funktioniert heute', next: 'Als Nächstes', later: 'Später', latestRelease: 'Aktuelle Version', soon: 'Bald verfügbar', everyRelease: 'Jede Version steht mit ihren Änderungen im Changelog.',
+      finalTitle: 'Dein nächstes Teil beginnt mit einem Satz.', finalReleased: 'PartBuddy für Windows herunterladen. Kostenlos, quelloffen, ohne Konto.',
+      finalDev: 'PartBuddy ist in Entwicklung. Folge der Entwicklung für neue Funktionen, echte gedruckte Teile und das, was schiefging.',
+      star: 'Auf GitHub folgen', kofiText: 'PartBuddy ist kostenlos und ein Hobbyprojekt. Wenn es dir einen Fehldruck erspart, kannst du ihm einen Kaffee ausgeben. Ganz freiwillig.', kofi: 'Auf Ko-fi unterstützen',
+      faqTitle: 'Fragen', filmLabel: 'PartBuddy im Überblick: Eingabe, Rückfragen, änderbares CAD, bewegliche Teile, Druckprüfung, Export und Modelle', close: 'Schließen',
+    }
+  : {
+      newIn: 'New in', released: 'Released', building: 'In development · Built in public',
+      download: 'Download for Windows', watch: 'Watch the overview', how: 'See how it works', follow: 'Follow the build',
+      macBuild: 'macOS test build', needs: 'Needs the free CAD engine',
+      loopLabel: 'PartBuddy in 40 seconds: an idea, a template, editable CAD, moving parts and the print check',
+      pause: 'Pause the video', play: 'Play the video',
+      clarifyAlt: 'The PartBuddy window: parameters, a housing around a circuit board in the 3D view, and the assistant asking how the lid should hold',
+      worksWith: 'Works with', isOut: (v: string) => 'PartBuddy ' + v + ' is out.', get: (v: string) => 'Get ' + v, allChanges: 'All changes',
+      howKicker: 'How it works', howTitle: 'From a sentence to the print bed.', howText: 'One workspace, four steps. Everything you see is the app as it is today.',
+      fitsH: 'Fits per material · clearance per side, mm', fitsCols: ['Material', 'Clamp', 'Push', 'Slide', 'Turn', 'Overhang'],
+      fitsNote: 'The defaults. Your printer and material profile changes them.', fastenersH: 'Screws, nuts and inserts', insert: 'Insert', supportFreeH: 'Designed to print without supports',
+      benchKicker: 'Workspace', benchTitle: 'Everything else on the bench.', benchText: 'The parts of a CAD workspace you expect, built for makers.',
+      compareKicker: 'Compare', compareTitle: 'Why not just use …', compareScroll: 'Comparison table, scrolls sideways', marks: { yes: 'Yes', no: 'No', part: 'Partly' },
+      privacyKicker: 'Privacy', privacyTitle: 'Yours, end to end.', standing: 'Where PartBuddy stands',
+      today: 'Works today', next: 'Next', later: 'Later', latestRelease: 'Latest release', soon: 'Coming soon', everyRelease: 'Every release is listed with its changes.',
+      finalTitle: 'Your next part starts with a sentence.', finalReleased: 'Download PartBuddy for Windows. Free, open source, no account.',
+      finalDev: 'PartBuddy is in development. Follow the build for new features, real printed parts, and the things that went wrong.',
+      star: 'Star on GitHub', kofiText: 'PartBuddy is free and a hobby project. If it saves you a print, you can buy it a coffee. Entirely voluntary.', kofi: 'Support on Ko-fi',
+      faqTitle: 'Questions', filmLabel: 'PartBuddy overview: input, questions, editable CAD, moving parts, print checks, export and models', close: 'Close',
+    };
+
+const privacyIcons = [FolderLock, Cpu, EyeOff];
+const markIcon = { yes: Check, no: X, part: Minus };
+
+// The produced films in src/assets/shots: hero-loop.{webm,mp4} plays silently in the hero stage,
+// hero.{webm,mp4} (the whole overview) opens in a dialog; hero-poster.jpg stands in for both.
+const videos = import.meta.glob<string>('../assets/shots/hero{,-loop}.{webm,mp4}', { eager: true, query: '?url', import: 'default' });
+const video = (name: string) => Object.entries(videos).filter(([p]) => p.split('/').pop()!.startsWith(name + '.')).map(([p, src]) => ({ src, type: 'video/' + p.split('.').pop() })).sort((a) => (a.type === 'video/webm' ? -1 : 1));
+const posters = import.meta.glob<{ default: ImageMetadata }>('../assets/shots/hero-poster.jpg', { eager: true });
+const film = video('hero');
+const loop = video('hero-loop');
+const posterSrc = Object.values(posters)[0]?.default;
+const poster = posterSrc && (await getImage({ src: posterSrc, width: Math.min(1300, posterSrc.width), format: 'webp', quality: 72 }));
+
+const title = de ? 'PartBuddy · Kostenloses KI-CAD für den 3D-Druck' : 'PartBuddy · Free AI CAD for 3D printing · Parts that fit';
+const description = de
+  ? 'Kostenlose, quelloffene CAD-App für den 3D-Druck: Beschreib ein Teil oder gestalte es selbst. Der Assistent fragt nach, baut änderbares CAD (STEP, 3MF, STL) und prüft es gegen deinen Drucker.'
+  : 'Free, open-source CAD app for 3D printing. Describe a part or shape it yourself: the assistant asks what matters, builds editable CAD (STEP, 3MF, STL) and checks it against your printer. Runs on your Claude, ChatGPT or Copilot plan, or a local model.';
+
+const faqDe = [
+  { q: 'Was kostet PartBuddy?', a: [RELEASED ? 'Nichts. PartBuddy ist kostenlos und quelloffen unter der Lizenz GPL-3.0.' : 'Nichts. PartBuddy ist kostenlos.', 'Der Assistent läuft mit einem Abo, das du schon hast, oder mit einem lokalen Modell. PartBuddy verlangt keine eigenen Gebühren.'] },
+  { q: 'Welches Abo brauche ich?', a: ['Claude Pro oder Max (über Claude Code), ChatGPT Plus oder Pro, oder über OpenCode GitHub Copilot Pro oder höher (Copilot Free liefert dort kein Modell), einen eigenen API-Schlüssel oder die kostenlosen Zen-Modelle von OpenCode. Mit einem lokalen Modell brauchst du keins davon.'] },
+  { q: 'Läuft es auch lokal?', a: [`Ja, mit ${models.local.slice(0, -1).join(', ')} oder ${models.local.at(-1)}. ${models.localNote}`] },
+  { q: 'Kann ich auch von Hand modellieren oder nur im Chat?', a: ['Beides, im selben Modell. Einen Körper an einer Fläche spiegeln, als Reihe oder im Kreis kopieren, zwei Körper vereinen, aufs Bett legen, eine Fläche an eine andere setzen, eine Fläche ziehen oder einen Körper mit Griff oder getippten Zahlen verschieben und drehen. Jeder Schritt bleibt im Verlauf, und du kannst seine Werte später ändern, von Hand oder in Worten.'] },
+  { q: 'Welche Teile kann es bauen?', a: ['Funktionale Teile für den FDM-Druck: Gehäuse und Deckel, Halter, Klammern und Adapter. Es kennt Gewinde, Schnapphaken, Gewindeeinsätze und Muttertaschen, Print-in-Place-Scharniere und Schwalbenschwanzführungen, echte Zahnräder und Riemenscheiben sowie Waben- oder Voronoi-Durchbrüche in einer Wand. Importierst du eine Platine, bietet es ein Gehäuse darum an; importiere STEP, STL oder 3MF und baue um das echte Teil herum.'] },
+  { q: 'Ist das Ergebnis echtes CAD oder ein Netz?', a: ['Echtes CAD. SolidCraft baut änderbare Volumenkörper mit vollständigem Verlauf, so dass du jedes Maß später ändern und STEP für andere CAD-Programme sowie 3MF und STL zum Drucken exportieren kannst.'] },
+  { q: 'Macht es Stützen und Druckausrichtung?', a: ['Nein, mit Absicht. Das ist Sache des Slicers, und dein Slicer kennt dein Druckerprofil. PartBuddy konstruiert das Teil, prüft, was nur beim Konstruieren entschieden werden kann, und öffnet es in Bambu Studio oder OrcaSlicer.'] },
+  { q: 'Läuft es nur unter Windows?', a: MAC_URL
+    ? ['Windows ist die Hauptplattform. Seit 0.3.1 gibt es auch eine experimentelle Version für macOS (Apple Silicon und Intel): <a href="' + MAC_URL + '">dmg herunterladen</a>. Sie ist nicht von Apple signiert, bekommt keine automatischen Updates, und bisher ist nur ihr Start getestet; Rückmeldungen sind willkommen.', 'macOS blockiert den ersten Start: Öffne die Systemeinstellungen, dann Datenschutz & Sicherheit, und wähle „Trotzdem öffnen“. SolidCraft hat eine eigene Mac-Version.']
+    : ['Ja. PartBuddy ist eine Desktop-App für Windows.'] },
+  { q: 'Was ist SolidCraft?', a: ['Die CAD-Engine hinter PartBuddy. Sie baut die Geometrie; PartBuddy lässt sie im Hintergrund laufen und zeigt jeden Schritt in seiner eigenen 3D-Ansicht. SolidCraft installierst du selbst, und die Einrichtung beim ersten Start hilft dir, es zu finden.'] },
+  { q: 'Welche SolidCraft-Version brauche ich?', a: [`SolidCraft ${SOLIDCRAFT.version}. Lade SolidCraft-${SOLIDCRAFT.version}-windows-x64.exe von <a href="${SOLIDCRAFT.url}">seiner Release-Seite</a>. Die als „Latest“ markierte Version auf der GitHub-Seite von SolidCraft kann neuer sein als die, mit der PartBuddy getestet ist.`, `PartBuddy braucht SolidCraft 0.40.1 oder neuer und startet nicht mit älteren Versionen.`] },
+  { q: 'Warum nicht Claude oder ChatGPT direkt mit SolidCraft verbinden?', a: ['Das geht: SolidCraft hat einen eigenen MCP-Server, und PartBuddy steuert dieselbe Engine. Was PartBuddy hinzufügt, ist alles drumherum.', 'Es fragt nach Lasten, Passungen und echten Maßen und zeigt einen Plan, bevor es baut. Es prüft jede Änderung gegen deinen Drucker und dein Material. ISO-Schrauben, Gewindeeinsätze und auf deinem Drucker gemessene Passungen sind eingebaut. Du klickst eine Fläche an und heftest eine Notiz daran, so weiß der Assistent genau, welche Fläche du meinst, auch nach einem Neuaufbau.', 'Der Assistent arbeitet nur über die Prüfungen von PartBuddy und nur in deinem Projektordner. Jeder Schritt lässt sich zurücknehmen, Versionen lassen sich vergleichen, und das Teil geht direkt an deinen Slicer. Und es gibt nichts einzurichten: mit deinem Abo anmelden und loslegen.'] },
+  ...(RELEASED ? [{ q: 'Warum warnt Windows beim Installieren?', a: ['PartBuddy ist ein Hobbyprojekt und sein Installer ist nicht signiert, deshalb zeigt Windows SmartScreen eventuell eine Warnung. Wähle „Weitere Informationen“ und dann „Trotzdem ausführen“. Der Quellcode ist öffentlich.'] }] : []),
+];
+const faqEn = [
+  { q: 'What does it cost?', a: [RELEASED ? 'Nothing. PartBuddy is free and open source under the GPL-3.0 licence.' : 'Nothing. PartBuddy is free.', 'The assistant runs on a subscription you already have or on a local model. PartBuddy adds no fees of its own.'] },
+  { q: 'Which subscription do I need?', a: ['Claude Pro or Max (through Claude Code), ChatGPT Plus or Pro, or through OpenCode GitHub Copilot Pro or higher (Copilot Free serves no model to it), your own API key or OpenCode’s free Zen models. With a local model you need none of them.'] },
+  { q: 'Can it run locally?', a: [`Yes, with ${models.local.slice(0, -1).join(', ')} or ${models.local.at(-1)}. ${models.localNote}`] },
+  { q: 'Can I model by hand, or only by chatting?', a: ['Both, in the same model. Mirror a body about a face, copy it in a row or round a hub, combine two bodies, lay it on the bed, put one face against another, pull a face, or move and turn a body with a handle or typed numbers. Every step stays in the history, and you can change its values later, by hand or in words.'] },
+  { q: 'What kinds of parts can it build?', a: ['Functional parts for FDM printing: housings and lids, brackets, holders and adapters. It knows threads, snap fits, heat-set inserts and nut traps, print-in-place hinges and dovetail guides, real gears and belt pulleys, and honeycomb or Voronoi openings in a wall. Import a circuit board and it offers a case round it; import STEP, STL or 3MF and build around the real part.'] },
+  { q: 'Is the result real CAD or a mesh?', a: ['Real CAD. SolidCraft builds editable solid geometry with a full history, so you can change any size later and export STEP for other CAD programs as well as 3MF and STL for printing.'] },
+  { q: 'Does it do supports and print orientation?', a: ['No, on purpose. That is slicer work, and your slicer knows your printer profile. PartBuddy designs the part, checks what can only be decided while designing, and opens it in Bambu Studio or OrcaSlicer.'] },
+  { q: 'Does it run only on Windows?', a: MAC_URL
+    ? ['Windows is the main platform. Since 0.3.1 there is also an experimental build for macOS (Apple silicon and Intel): <a href="' + MAC_URL + '">download the dmg</a>. It is not signed by Apple and gets no automatic updates, and so far only its start has been tested, so feedback is welcome.', 'macOS blocks the first start: open System Settings, then Privacy & Security, and choose Open Anyway. SolidCraft has its own Mac build.']
+    : ['Yes. PartBuddy is a Windows desktop app.'] },
+  { q: 'What is SolidCraft?', a: ['The CAD engine behind PartBuddy. It builds the geometry; PartBuddy runs it in the background and shows every step in its own 3D view. You install SolidCraft yourself, and the setup on first start helps you find it.'] },
+  { q: 'Which SolidCraft version do I need?', a: [`SolidCraft ${SOLIDCRAFT.version}. Download SolidCraft-${SOLIDCRAFT.version}-windows-x64.exe from <a href="${SOLIDCRAFT.url}">its release page</a>. The release marked “Latest” on SolidCraft’s GitHub page can be newer than the version PartBuddy is tested with.`, `PartBuddy needs SolidCraft 0.40.1 or newer and does not start with older versions.`] },
+  { q: 'Why not connect Claude or ChatGPT to SolidCraft directly?', a: ['You can: SolidCraft has its own MCP server, and PartBuddy drives the same engine. What PartBuddy adds is everything around it.', 'It asks about loads, fits and real sizes and shows a plan before it builds. It checks every change against your printer and material. ISO fasteners, inserts and fits measured on your printer are built in. You click a face and pin a note to it, so the assistant knows exactly which face you mean, even after a rebuild.', 'The assistant works only through PartBuddy’s checks and only in your project folder. Every step can be taken back, versions can be compared, and the part goes straight to your slicer. And there is nothing to configure: sign in with your plan and start.'] },
+  ...(RELEASED ? [{ q: 'Why does Windows warn about the installer?', a: ['PartBuddy is a hobby project and its installer is not code-signed, so Windows SmartScreen may show a warning. Choose More info, then Run anyway. The source code is public.'] }] : []),
+];
+
+const faq = de ? faqDe : faqEn;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'PartBuddy',
+  description,
+  url: `${SITE_URL}${home}`,
+  image: `${SITE_URL}/og.png`,
+  applicationCategory: 'DesignApplication',
+  operatingSystem: MAC_URL ? 'Windows, macOS' : 'Windows',
+  inLanguage: lang,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  sameAs: channels.map((c) => c.url),
+  ...(RELEASED ? { downloadUrl: DOWNLOAD_URL, license: 'https://www.gnu.org/licenses/gpl-3.0.html' } : {}),
+  ...(latest ? { softwareVersion: latest.version, releaseNotes: `${SITE_URL}${changelog}#v${latest.version}` } : {}),
+};
+const faqLd = {
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.join(' ').replace(/<[^>]+>/g, '') } })),
+};
+const { '@context': ctx, ...app } = jsonLd;
+const ld = { '@context': ctx, '@graph': [app, faqLd] };
+---
+<Base title={title} description={description} jsonLd={ld} lang={lang} homePage={de ? '/de.html' : undefined}>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-copy">
+      {latest
+        ? news
+          ? <a class="eyebrow" href="#new"><span class="tag">{t.newIn} {latest.version}</span>{news.headline}<ArrowRight aria-hidden="true" /></a>
+          : <a class="eyebrow" href={changelog}><span class="tag">{latest.version}</span>{t.released} {dateLabel}<ArrowRight aria-hidden="true" /></a>
+        : <a class="eyebrow" href="#follow"><span class="dot" aria-hidden="true"></span>{t.building}<ArrowRight aria-hidden="true" /></a>}
+      <h1 id="hero-title">{hero.title[0]}<br /><span>{hero.title[1]}</span></h1>
+      <div class="hero-side">
+        <p class="sub">{hero.sub}</p>
+        <div class="ctas">
+          {RELEASED
+            ? <a class="btn btn-primary btn-lg" href={DOWNLOAD_URL} data-goatcounter-click="download-windows"><Download aria-hidden="true" />{t.download}</a>
+            : <a class="btn btn-primary btn-lg" href="#follow">{t.follow}</a>}
+          {film.length
+            ? <button class="btn btn-lg" type="button" data-film-open><Play aria-hidden="true" />{t.watch}</button>
+            : <a class="btn btn-lg" href="#product">{t.how}</a>}
+        </div>
+        <p class="fine">{hero.fine}{MAC_URL && <> · <a href={MAC_URL} data-goatcounter-click="download-mac">{t.macBuild}</a></>}</p>
+        {RELEASED && <p class="fine">{t.needs} <a href={SOLIDCRAFT.url}>SolidCraft {SOLIDCRAFT.version}</a>.</p>}
+      </div>
+    </div>
+    {loop.length && poster
+      ? <div class="stage stage-loop">
+          <div class="window">
+            <video data-loop muted loop playsinline preload="none" poster={poster.src} width={posterSrc.width} height={posterSrc.height}
+              aria-label={t.loopLabel}>
+              {loop.map((s) => <source src={s.src} type={s.type} />)}
+            </video>
+            <button type="button" class="btn loop-toggle" data-loop-toggle aria-label={t.pause} data-label-play={t.play} data-label-pause={t.pause}><Pause class="i-pause" aria-hidden="true" /><Play class="i-play" aria-hidden="true" /></button>
+          </div>
+        </div>
+      : <div class="stage">
+          <Shot name="clarify" full eager class="window" sizes="(min-width: 1360px) 1300px, (min-width: 760px) 94vw, 190vw"
+            alt={t.clarifyAlt} />
+        </div>}
+    <div class="wrap works">
+      <p>{t.worksWith}</p>
+      <ul class="logos">{worksWith.map((w) => <li class="logo"><Brand name={w} />{w}</li>)}</ul>
+    </div>
+  </section>
+
+  {latest && news && (
+    <section id="new" class="update-wrap" aria-labelledby="new-title">
+      <div class="wrap">
+        <article class:list={['update reveal', { 'update-shot': news.shot }]}>
+          <div class="update-text">
+            <p class="update-head"><span class="update-tag">{t.newIn} {latest.version}</span><time datetime={latest.date}>{dateLabel}</time></p>
+            <h2 id="new-title">{t.isOut(latest.version)}</h2>
+            <ol class="update-items">
+              {news.items.map((i) => <li>{i.title && <h3>{i.title}</h3>}<p>{i.text}</p></li>)}
+            </ol>
+            <div class="ctas">
+              <a class="btn btn-primary" href={DOWNLOAD_URL} data-goatcounter-click="download-update"><Download aria-hidden="true" />{t.get(latest.version)}</a>
+              <a class="btn" href={`${changelog}#v${latest.version}`}>{t.allChanges}<ArrowRight aria-hidden="true" /></a>
+            </div>
+          </div>
+          {news.shot && <Shot name={news.shot} alt={news.headline} sizes="(min-width: 1200px) 620px, (min-width: 960px) 50vw, 100vw" />}
+        </article>
+      </div>
+    </section>
+  )}
+
+  <section id="product" class="section section-alt" aria-labelledby="product-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="kicker">{t.howKicker}</p>
+        <h2 id="product-title">{t.howTitle}</h2>
+        <p>{t.howText}</p>
+      </header>
+      <div class="chapters">
+        {chapters.map((c, i) => (
+          <article class="chapter" aria-labelledby={`ch-${i}`}>
+            <div class="chapter-text reveal">
+              <p class="kicker"><span class="no">0{i + 1}</span>{c.kicker}</p>
+              <h2 id={`ch-${i}`}>{c.title}</h2>
+              <p>{c.text}</p>
+              <ul class="points">{c.points.map((p) => <li><Check aria-hidden="true" />{p}</li>)}</ul>
+            </div>
+            <div class="chapter-shot reveal">
+              <Shot name={c.shot} alt={c.alt} sizes="(min-width: 1200px) 760px, (min-width: 960px) 60vw, 100vw" />
+            </div>
+            {chaptersEn[i]?.kicker === 'Check' && (
+              <div class="spec reveal" style="grid-column: 1 / -1">
+                <div>
+                  <h3>{t.fitsH}</h3>
+                  <table class="fits">
+                    <thead><tr>{t.fitsCols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+                    <tbody>{standards.fits.map((r) => <tr><th scope="row">{r.material}</th>{r.fits.map((v) => <td>{v}</td>)}<td>{r.overhang}</td></tr>)}</tbody>
+                  </table>
+                  <p class="note">{t.fitsNote}</p>
+                </div>
+                <div>
+                  <h3>{t.fastenersH}</h3>
+                  <dl>{[...standards.fasteners.slice(0, 4), ...standards.inserts.slice(0, 2).map(([k, v]) => [`${t.insert} ${k}`, v])].map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+                  <p class="note">{standards.insertNote}</p>
+                </div>
+                <div>
+                  <h3>{t.supportFreeH}</h3>
+                  <ul>{standards.supportFree.map((s) => <li><Check aria-hidden="true" />{s}</li>)}</ul>
+                </div>
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section" aria-labelledby="bench-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="kicker">{t.benchKicker}</p>
+        <h2 id="bench-title">{t.benchTitle}</h2>
+        <p>{t.benchText}</p>
+      </header>
+      <div class="bench">
+        {bento.map((b) => (
+          <article class:list={['tile reveal', `tile-${b.shot}`, { 'tile-wide': b.size === 'wide' }]}>
+            <div class="tile-text">
+              <h3>{b.title}</h3>
+              <p>{b.text}</p>
+            </div>
+            <div class="tile-media"><Shot name={b.shot} alt={b.alt} sizes={b.size === 'wide' ? '(min-width: 1040px) 780px, 100vw' : '(min-width: 1040px) 380px, (min-width: 760px) 50vw, 100vw'} /></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="compare" class="section section-alt" aria-labelledby="compare-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="kicker">{t.compareKicker}</p>
+        <h2 id="compare-title">{t.compareTitle}</h2>
+        <p>{compare.intro}</p>
+      </header>
+      <div class="compare-scroll reveal" tabindex="0" role="region" aria-label={t.compareScroll}>
+        <table class="compare">
+          <thead>
+            <tr>
+              <td></td>
+              {compare.columns.map((c, i) => <th scope="col" class:list={{ 'is-us': i === compare.columns.length - 1 }}>{c}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {compare.rows.map((r) => (
+              <tr>
+                <th scope="row">{r.label}</th>
+                {r.cells.map(([mark, note], i) => {
+                  const Icon = markIcon[mark];
+                  return (
+                    <td class:list={[`m-${mark}`, { 'is-us': i === r.cells.length - 1 }]}>
+                      <span class="mark"><Icon aria-hidden="true" /><span class="sr-only">{t.marks[mark]}</span></span>
+                      {note && <span class="note">{note}</span>}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="compare-foot">{compare.footnote}</p>
+    </div>
+  </section>
+
+  <section id="trust" class="section" aria-labelledby="trust-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="kicker">{t.privacyKicker}</p>
+        <h2 id="trust-title">{t.privacyTitle}</h2>
+      </header>
+      <div class="trust">
+        {privacy.map((p, i) => {
+          const Icon = privacyIcons[i];
+          return (
+            <div class="trust-item reveal">
+              <Icon aria-hidden="true" />
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </div>
+          );
+        })}
+      </div>
+      <div class="status reveal" aria-label={t.standing}>
+        <div>
+          <h3><span class="dot" aria-hidden="true"></span>{t.today}</h3>
+          <ul>{status.today.map((s) => <li>{s}</li>)}</ul>
+        </div>
+        {status.next.length > 0 && <div>
+          <h3><span class="dot dot-next" aria-hidden="true"></span>{t.next}</h3>
+          <ul>{status.next.map((s) => <li>{s}</li>)}</ul>
+        </div>}
+        <div>
+          <h3><span class="dot dot-later" aria-hidden="true"></span>{t.later}</h3>
+          <ul>{status.later.map((s) => <li>{s}</li>)}</ul>
+        </div>
+        <div class="release">
+          <div>
+            <h3>{t.latestRelease}</h3>
+            {latest
+              ? <p><strong>{latest.version}</strong></p><time datetime={latest.date}>{dateLabel}</time>
+              : <p><strong>{t.soon}</strong></p><p>{t.everyRelease}</p>}
+          </div>
+          <a class="link-arrow" href={changelog}>Changelog<ArrowRight aria-hidden="true" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="follow" class="final" aria-labelledby="follow-title">
+    <div class="wrap">
+      <h2 id="follow-title" class="reveal">{t.finalTitle}</h2>
+      <p class="lead reveal">{RELEASED
+        ? t.finalReleased
+        : t.finalDev}</p>
+      {RELEASED && <div class="ctas">
+        <a class="btn btn-primary btn-lg" href={DOWNLOAD_URL} data-goatcounter-click="download-windows"><Download aria-hidden="true" />{t.download}</a>
+        <a class="btn btn-lg" href={REPO_URL} data-goatcounter-click="star-follow"><Star aria-hidden="true" />{t.star}{STARS !== undefined && <span class="stars">{STARS}</span>}</a>
+      </div>}
+      <ul class="channels">
+        {channels.map((c) => (
+          <li><a class="channel" href={c.url} rel="me"><Brand name={c.name} />{c.name}<span class="sr-only"> {c.handle}</span><ArrowUpRight aria-hidden="true" /></a></li>
+        ))}
+      </ul>
+      <div class="kofi">
+        <p>{t.kofiText}</p>
+        <a class="btn" href={KOFI_URL}><Brand name="Ko-fi" />{t.kofi}</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section" aria-labelledby="faq-title">
+    <div class="wrap faq-wrap">
+      <h2 id="faq-title">{t.faqTitle}</h2>
+      <div class="faq">
+        {faq.map((f) => (
+          <details>
+            <summary>{f.q}<Plus aria-hidden="true" /></summary>
+            {f.a.map((p) => <p set:html={p} />)}
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {film.length > 0 && (
+    <dialog class="film" id="film" aria-label={t.filmLabel}>
+      <form method="dialog"><button class="btn film-close" aria-label={t.close}><X aria-hidden="true" /></button></form>
+      <video poster={poster?.src} controls muted playsinline preload="none" width={posterSrc?.width} height={posterSrc?.height}>
+        {film.map((s) => <source src={s.src} type={s.type} />)}
+      </video>
+    </dialog>
+    <script is:inline>
+      (() => {
+        // The hero loop plays for everyone (Manuel, 19.11.2026: Windows with animation effects off reports
+        // reduced motion, and the film then never showed); the button pauses it (WCAG 2.2.2).
+        const l = document.querySelector('[data-loop]');
+        const t = document.querySelector('[data-loop-toggle]');
+        if (l) {
+          l.preload = 'auto'; l.play().catch(() => {});
+          const sync = () => { t.classList.toggle('paused', l.paused); t.setAttribute('aria-label', l.paused ? t.dataset.labelPlay : t.dataset.labelPause); };
+          l.addEventListener('play', sync); l.addEventListener('pause', sync);
+          t.addEventListener('click', () => (l.paused ? l.play().catch(() => {}) : l.pause()));
+        }
+        const d = document.getElementById('film');
+        const v = d.querySelector('video');
+        document.querySelectorAll('[data-film-open]').forEach((b) => b.addEventListener('click', () => {
+          d.showModal();
+          v.play().catch(() => {});
+        }));
+        d.addEventListener('close', () => v.pause());
+        d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+      })();
+    </script>
+  )}
+</Base>

@@ -3,7 +3,8 @@ import '../styles/global.css';
 import { RELEASED, SITE_URL, DOWNLOAD_URL, GOATCOUNTER_URL, REPO_URL, STARS } from '../config';
 import { channels, KOFI_URL } from '../data/site';
 import Brand from '../components/Brand.astro';
-import { features, alternatives } from '../data/landing';
+import { features, alternatives, landings } from '../data/landing';
+import { landingIn } from '../data/landing.de';
 
 interface Props {
   title: string;
@@ -28,7 +29,18 @@ const homeHref = homePage ?? home;
 const onHome = homePage ? Astro.url.pathname === homePage : Astro.url.pathname === home || Astro.url.pathname === `${home}index.html`;
 const to = (hash: string) => (onHome ? hash : `${homeHref}${hash}`);
 // Pages that exist in both languages [en, de]: they point at each other (hreflang, the header switch).
-const pairs = [['/', '/de.html'], ['/press.html', '/presse.html']];
+// Every page has both (Manuel, 12.12.2026): German pages live under /de/, the German homepage is /de.html.
+const pairs = [
+  ['/', '/de.html'],
+  ['/changelog.html', '/de/changelog.html'],
+  ['/press.html', '/de/presse.html'],
+  ['/privacy.html', '/de/datenschutz.html'],
+  ['/imprint.html', '/de/impressum.html'],
+  ...landings.map((l) => [`/${l.slug}.html`, `/de/${l.slug}.html`]),
+];
+// This site's page in the current language.
+const page = (en: string) => (de ? (pairs.find((p) => p[0] === en)?.[1] ?? en) : en);
+const kicker = (slug: string) => landingIn(slug, de ? 'de' : 'en')?.kicker;
 const path = Astro.url.pathname === '/index.html' ? '/' : Astro.url.pathname;
 const pair = pairs.find((p) => p.includes(path));
 const isHome = pair?.[0] === '/';
@@ -87,7 +99,7 @@ const cta = RELEASED ? { href: DOWNLOAD_URL, label: t.download } : { href: to('#
       <nav class="nav" aria-label="Main">
         <a href={to('#product')}>{t.product}</a>
         <a href={to('#compare')}>{t.compare}</a>
-        <a href="/changelog.html">Changelog</a>
+        <a href={page('/changelog.html')}>Changelog</a>
         <a href={to('#faq')}>{t.faq}</a>
         <a class="nav-icon" href={REPO_URL} data-goatcounter-click="star-header"><Brand name="GitHub" />Star{STARS !== undefined && <span class="stars">{STARS}</span>}</a>
         <a class="nav-icon nav-kofi" href={KOFI_URL}><Brand name="Ko-fi" />{t.support}</a>
@@ -115,19 +127,19 @@ const cta = RELEASED ? { href: DOWNLOAD_URL, label: t.download } : { href: to('#
           <ul>
             <li><a href={to('#product')}>{t.features}</a></li>
             <li><a href={to('#compare')}>{t.compare}</a></li>
-            <li><a href="/changelog.html">Changelog</a></li>
+            <li><a href={page('/changelog.html')}>Changelog</a></li>
             <li><a href={to('#faq')}>{t.faq}</a></li>
-            <li><a href={de ? '/presse.html' : '/press.html'}>{t.press}</a></li>
+            <li><a href={page('/press.html')}>{t.press}</a></li>
             <li>{de ? <a href={other} hreflang="en" lang="en">English</a> : <a href={other} hreflang="de" lang="de">Deutsch</a>}</li>
           </ul>
         </nav>
         <nav aria-labelledby="f-uses">
           <h2 id="f-uses">{t.useCases}</h2>
-          <ul>{features.map((l) => <li><a href={`/${l.slug}.html`}>{l.kicker}</a></li>)}</ul>
+          <ul>{features.map((l) => <li><a href={page(`/${l.slug}.html`)}>{kicker(l.slug)}</a></li>)}</ul>
         </nav>
         <nav aria-labelledby="f-alt">
           <h2 id="f-alt">{t.alternatives}</h2>
-          <ul>{alternatives.map((l) => <li><a href={`/${l.slug}.html`}>{l.kicker}</a></li>)}</ul>
+          <ul>{alternatives.map((l) => <li><a href={page(`/${l.slug}.html`)}>{kicker(l.slug)}</a></li>)}</ul>
         </nav>
         <nav aria-labelledby="f-follow">
           <h2 id="f-follow">{t.follow}</h2>
@@ -140,8 +152,8 @@ const cta = RELEASED ? { href: DOWNLOAD_URL, label: t.download } : { href: to('#
         <nav aria-labelledby="f-legal">
           <h2 id="f-legal">{t.legal}</h2>
           <ul>
-            <li><a href="/privacy.html">{t.privacy}</a></li>
-            <li><a href="/imprint.html">{t.imprint}</a></li>
+            <li><a href={page('/privacy.html')}>{t.privacy}</a></li>
+            <li><a href={page('/imprint.html')}>{t.imprint}</a></li>
           </ul>
         </nav>
       </div>
