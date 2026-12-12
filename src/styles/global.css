@@ -394,3 +394,27 @@ h3 { font-size: 1.125rem; letter-spacing: -0.015em; line-height: 1.3; }
 .sources a { color: var(--muted); }
 .page-head h1 .accent { color: #7a828d; }
 .page .works { margin-top: 40px; padding-bottom: 0; }
+
+/* Press and creator kit (src/pages/press.astro) */
+.press section { margin-top: clamp(56px, 8vw, 88px); }
+.press section h2 { margin-bottom: 20px; }
+.press-texts { display: grid; gap: 32px; }
+@media (min-width: 900px) { .press-texts { grid-template-columns: 1fr 1fr; gap: 48px; } }
+.press-texts h3 { font-size: 0.8125rem; font-weight: 500; color: var(--faint); text-transform: uppercase; letter-spacing: 0.08em; margin: 20px 0 8px; }
+.press-texts h3:first-child { margin-top: 0; }
+.press-texts p { color: var(--muted); }
+.press-facts { display: grid; gap: 0; border-radius: var(--radius); background: var(--surface); box-shadow: 0 0 0 1px var(--line); margin-bottom: 16px; }
+.press-facts div { display: grid; gap: 4px 24px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.press-facts div:last-child { border-bottom: 0; }
+@media (min-width: 700px) { .press-facts div { grid-template-columns: 200px 1fr; } }
+.press-facts dt { color: var(--muted); }
+.press-logos, .press-shots { list-style: none; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.press-shots { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.press-logo { display: grid; place-items: center; height: 120px; border-radius: var(--radius); background: var(--surface); box-shadow: 0 0 0 1px var(--line); padding: 24px; }
+.press-logo.light { background: #f3f4f6; }
+.press-logo img { max-height: 48px; max-width: 100%; width: auto; }
+.press-logos p, .press-shots p { margin-top: 10px; font-size: 0.875rem; color: var(--muted); }
+.press-dl { margin-top: 2px !important; }
+.press-channels { justify-content: flex-start; }
+.press .press-logos + .muted { margin-top: 24px; }
+.press p a, .press dd a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
