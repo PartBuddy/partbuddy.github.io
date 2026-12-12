@@ -57,6 +57,19 @@ const cta = RELEASED ? { href: DOWNLOAD_URL, label: t.download } : { href: to('#
   <meta property="og:image:alt" content="PartBuddy: Parts that fit. First print. The app window with a housing in the 3D view and the assistant's questions." />
   <meta name="twitter:card" content="summary_large_image" />
   {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  {isHome && !de && (
+    // Manuel 12.12.2026: a German browser coming to the English homepage from outside lands on /de.html.
+    // shortcut: nothing is stored, so someone who picked English is sent to German again on the next
+    // visit from outside; a remembered choice would need localStorage, which the site promises not to use.
+    <script is:inline>
+      (() => {
+        const lang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+        let inside = false;
+        try { inside = new URL(document.referrer).origin === location.origin; } catch {}
+        if (/^de\b/i.test(lang) && !inside) location.replace('/de.html' + location.hash);
+      })();
+    </script>
+  )}
   {GOATCOUNTER_URL && <script is:inline async src={`${GOATCOUNTER_URL}/count.js`} data-goatcounter={`${GOATCOUNTER_URL}/count`}></script>}
 </head>
 <body>
@@ -74,6 +87,9 @@ const cta = RELEASED ? { href: DOWNLOAD_URL, label: t.download } : { href: to('#
         <a class="nav-icon" href={REPO_URL} data-goatcounter-click="star-header"><Brand name="GitHub" />Star{STARS !== undefined && <span class="stars">{STARS}</span>}</a>
         <a class="nav-icon nav-kofi" href={KOFI_URL}><Brand name="Ko-fi" />{t.support}</a>
       </nav>
+      {de
+        ? <a class="lang" href="/" hreflang="en" lang="en" aria-label="English version">EN</a>
+        : <a class="lang" href="/de.html" hreflang="de" lang="de" aria-label="Deutsche Version">DE</a>}
       <a class="btn btn-sm" href={cta.href} data-goatcounter-click={RELEASED ? 'download-windows' : undefined}>{cta.label}</a>
     </div>
   </header>
