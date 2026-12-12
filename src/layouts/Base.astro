@@ -27,8 +27,13 @@ const home = import.meta.env.BASE_URL;
 const homeHref = homePage ?? home;
 const onHome = homePage ? Astro.url.pathname === homePage : Astro.url.pathname === home || Astro.url.pathname === `${home}index.html`;
 const to = (hash: string) => (onHome ? hash : `${homeHref}${hash}`);
-// The English and the German homepage point at each other.
-const isHome = ['/', '/index.html', '/de.html'].includes(Astro.url.pathname);
+// Pages that exist in both languages [en, de]: they point at each other (hreflang, the header switch).
+const pairs = [['/', '/de.html'], ['/press.html', '/presse.html']];
+const path = Astro.url.pathname === '/index.html' ? '/' : Astro.url.pathname;
+const pair = pairs.find((p) => p.includes(path));
+const isHome = pair?.[0] === '/';
+// The switch leads to this page in the other language, else to the other homepage.
+const other = pair ? pair[de ? 0 : 1] : de ? '/' : '/de.html';
 const cta = RELEASED ? { href: DOWNLOAD_URL, label: t.download } : { href: to('#follow'), label: 'Follow the build' };
 ---
 <!doctype html>
@@ -40,7 +45,7 @@ const cta = RELEASED ? { href: DOWNLOAD_URL, label: t.download } : { href: to('#
   <meta name="description" content={description} />
   {!noindex && <link rel="canonical" href={canonical} />}
   {noindex && <meta name="robots" content="noindex" />}
-  {isHome && <><link rel="alternate" hreflang="en" href={`${SITE_URL}/`} /><link rel="alternate" hreflang="de" href={`${SITE_URL}/de.html`} /><link rel="alternate" hreflang="x-default" href={`${SITE_URL}/`} /></>}
+  {pair && <><link rel="alternate" hreflang="en" href={`${SITE_URL}${pair[0]}`} /><link rel="alternate" hreflang="de" href={`${SITE_URL}${pair[1]}`} /><link rel="alternate" hreflang="x-default" href={`${SITE_URL}${pair[0]}`} /></>}
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#08090b" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -88,8 +93,8 @@ const cta = RELEASED ? { href: DOWNLOAD_URL, label: t.download } : { href: to('#
         <a class="nav-icon nav-kofi" href={KOFI_URL}><Brand name="Ko-fi" />{t.support}</a>
       </nav>
       {de
-        ? <a class="lang" href="/" hreflang="en" lang="en" aria-label="English version">EN</a>
-        : <a class="lang" href="/de.html" hreflang="de" lang="de" aria-label="Deutsche Version">DE</a>}
+        ? <a class="lang" href={other} hreflang="en" lang="en" aria-label="English version">EN</a>
+        : <a class="lang" href={other} hreflang="de" lang="de" aria-label="Deutsche Version">DE</a>}
       <a class="btn btn-sm" href={cta.href} data-goatcounter-click={RELEASED ? 'download-windows' : undefined}>{cta.label}</a>
     </div>
   </header>
@@ -112,8 +117,8 @@ const cta = RELEASED ? { href: DOWNLOAD_URL, label: t.download } : { href: to('#
             <li><a href={to('#compare')}>{t.compare}</a></li>
             <li><a href="/changelog.html">Changelog</a></li>
             <li><a href={to('#faq')}>{t.faq}</a></li>
-            <li><a href="/press.html">{t.press}</a></li>
-            <li>{de ? <a href="/" hreflang="en" lang="en">English</a> : <a href="/de.html" hreflang="de" lang="de">Deutsch</a>}</li>
+            <li><a href={de ? '/presse.html' : '/press.html'}>{t.press}</a></li>
+            <li>{de ? <a href={other} hreflang="en" lang="en">English</a> : <a href={other} hreflang="de" lang="de">Deutsch</a>}</li>
           </ul>
         </nav>
         <nav aria-labelledby="f-uses">
