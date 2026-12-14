@@ -84,3 +84,9 @@ Logos and favicons in `public/` come unchanged from the PartBuddy app repository
   logo on a part. Copyright 2019 Twitter, Inc and other contributors; Copyright 2024 jdecked and other
   contributors ([jdecked/twemoji](https://github.com/jdecked/twemoji)).
 - Licence: CC-BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+## SkipTheCAD badge
+
+- `public/skipthecad-listed.svg`: the "Listed on SkipTheCAD" badge (dark style), unchanged from
+  https://skipthecad.com/badge/listed-dark.svg, fetched 2026-12-14. Offered by SkipTheCAD to listed tools
+  (https://skipthecad.com/badge/); it links to our listing. The name and mark belong to SkipTheCAD.
