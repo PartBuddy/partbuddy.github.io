@@ -1,4 +1,5 @@
 import type { Landing } from './landing';
+import { LINUX_URL } from '../config';
 
 // Deutsche Texte je Slug; slug, shot, related und sources bleiben wie in landing.ts.
 export type LandingText = Omit<Landing, 'slug' | 'related' | 'sources' | 'sections'> & { sections: { title: string; text: string; points?: string[]; alt: string }[] };
@@ -191,7 +192,7 @@ export const landingDe: Record<string, LandingText> = {
       { title: 'Gegen deinen Drucker geprüft.', text: 'Wände, Überhänge, Bettkontakt, Passungen und Schraubenlöcher werden nach jeder Änderung geprüft, und der Assistent arbeitet ab, was die Prüfung findet.', alt: alt.printready },
     ],
     faq: [
-      { q: 'Läuft PartBuddy im Browser?', a: 'Nein. Es ist eine Desktop-App für Windows, mit einem experimentellen Build für macOS. Deine Teile verlassen deinen Computer nie, außer du schickst sie irgendwohin.' },
+      { q: 'Läuft PartBuddy im Browser?', a: `Nein. Es ist eine Desktop-App für Windows, mit ${LINUX_URL ? 'experimentellen Builds für macOS und Linux (x86_64)' : 'einem experimentellen Build für macOS'}. Deine Teile verlassen deinen Computer nie, außer du schickst sie irgendwohin.` },
     ],
     footnote: asOf,
   },

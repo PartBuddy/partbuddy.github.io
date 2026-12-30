@@ -1,3 +1,5 @@
+import { LINUX_URL } from '../config';
+
 // Landing pages for single search topics (src/pages/[slug].astro). Positioning copy like compare.ts:
 // every claim must match what site-content.json says the app does today.
 export type Landing = {
@@ -238,7 +240,7 @@ export const alternatives: Landing[] = [
       { title: 'Checked against your printer.', text: 'Walls, overhangs, bed contact, fits and screw holes are checked after every change, and the assistant works off what the check finds.', shot: 'printready', alt: ours.shots.printready },
     ],
     faq: [
-      { q: 'Does PartBuddy work in the browser?', a: 'No. It is a desktop app for Windows, with an experimental build for macOS. Your parts never leave your computer unless you send them somewhere.' },
+      { q: 'Does PartBuddy work in the browser?', a: `No. It is a desktop app for Windows, with ${LINUX_URL ? 'experimental builds for macOS and Linux (x86_64)' : 'an experimental build for macOS'}. Your parts never leave your computer unless you send them somewhere.` },
     ],
     sources: [
       { label: 'Onshape pricing', url: 'https://www.onshape.com/en/pricing' },
