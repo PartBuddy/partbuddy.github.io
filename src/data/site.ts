@@ -6,8 +6,13 @@ import content from './site-content.json';
 import contentDe from './site-content.de.json';
 
 type Titled = { title: string; text: string };
+type Pictured = Titled & { shot: string; alt: string };
 type SiteContent = {
   worksWith: string[];
+  highlights: {
+    lead: Pictured & { kicker: string; points: string[]; beta?: { label: string; text: string }; more?: Pictured[] };
+    tiles: (Titled & { shot?: string; alt?: string })[];
+  };
   chapters: { kicker: string; title: string; text: string; points: string[]; shot: string; alt: string }[];
   standards: {
     fasteners: string[][];

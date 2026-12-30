@@ -14,13 +14,15 @@ import { compare as compareEn, compareDe } from '../data/compare';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const de = lang === 'de';
-const { worksWith, chapters, standards, bento, privacy, models, roadmap: status } = factsFor(lang);
+const { worksWith, highlights: { lead, tiles }, chapters, standards, bento, privacy, models, roadmap: status } = factsFor(lang);
 const hero = de ? heroDe : heroEn;
 const compare = de ? compareDe : compareEn;
 const home = de ? '/de.html' : '/';
 const changelog = de ? '/de/changelog.html' : '/changelog.html';
 // The German card only when site/whats-new.de.md is written for this release; else the English one.
 const news = latest && (de ? newsDe(latest.version) ?? latest.news : latest.news);
+// The highlights right below open with the same picture, so the card then goes without it.
+const newsShot = news?.shot !== lead.shot ? news?.shot : undefined;
 const dateLabel = latest && (de ? dateDe(latest.date) : latest.dateLabel);
 const t = de
   ? {
@@ -31,6 +33,7 @@ const t = de
       pause: 'Video anhalten', play: 'Video abspielen',
       clarifyAlt: 'Das PartBuddy-Fenster: Parameter, ein Gehäuse um eine Platine in der 3D-Ansicht und der Assistent fragt, wie der Deckel halten soll',
       worksWith: 'Arbeitet mit', isOut: (v: string) => 'PartBuddy ' + v + ' ist da.', get: (v: string) => v + ' holen', allChanges: 'Alle Änderungen',
+      feedback: 'Rückmeldung geben',
       howKicker: 'So funktioniert’s', howTitle: 'Vom Satz aufs Druckbett.', howText: 'Eine Arbeitsfläche, vier Schritte. Alles, was du siehst, ist die App, wie sie heute ist.',
       fitsH: 'Passungen je Material · Spiel je Seite, mm', fitsCols: ['Material', 'Klemmen', 'Stecken', 'Gleiten', 'Drehen', 'Überhang'],
       fitsNote: 'Die Vorgaben. Dein Drucker- und Materialprofil ändert sie.', fastenersH: 'Schrauben, Muttern und Gewindeeinsätze', insert: 'Einsatz', supportFreeH: 'Konstruiert für den Druck ohne Stützen',
@@ -51,6 +54,7 @@ const t = de
       pause: 'Pause the video', play: 'Play the video',
       clarifyAlt: 'The PartBuddy window: parameters, a housing around a circuit board in the 3D view, and the assistant asking how the lid should hold',
       worksWith: 'Works with', isOut: (v: string) => 'PartBuddy ' + v + ' is out.', get: (v: string) => 'Get ' + v, allChanges: 'All changes',
+      feedback: 'Give feedback',
       howKicker: 'How it works', howTitle: 'From a sentence to the print bed.', howText: 'One workspace, four steps. Everything you see is the app as it is today.',
       fitsH: 'Fits per material · clearance per side, mm', fitsCols: ['Material', 'Clamp', 'Push', 'Slide', 'Turn', 'Overhang'],
       fitsNote: 'The defaults. Your printer and material profile changes them.', fastenersH: 'Screws, nuts and inserts', insert: 'Insert', supportFreeH: 'Designed to print without supports',
@@ -189,7 +193,7 @@ const ld = { '@context': ctx, '@graph': [app, faqLd] };
   {latest && news && (
     <section id="new" class="update-wrap" aria-labelledby="new-title">
       <div class="wrap">
-        <article class:list={['update reveal', { 'update-shot': news.shot }]}>
+        <article class:list={['update reveal', { 'update-shot': newsShot }]}>
           <div class="update-text">
             <p class="update-head"><span class="update-tag">{t.newIn} {latest.version}</span><time datetime={latest.date}>{dateLabel}</time></p>
             <h2 id="new-title">{t.isOut(latest.version)}</h2>
@@ -201,11 +205,49 @@ const ld = { '@context': ctx, '@graph': [app, faqLd] };
               <a class="btn" href={`${changelog}#v${latest.version}`}>{t.allChanges}<ArrowRight aria-hidden="true" /></a>
             </div>
           </div>
-          {news.shot && <Shot name={news.shot} alt={news.headline} sizes="(min-width: 1200px) 620px, (min-width: 960px) 50vw, 100vw" />}
+          {newsShot && <Shot name={newsShot} alt={news.headline} sizes="(min-width: 1200px) 620px, (min-width: 960px) 50vw, 100vw" />}
         </article>
       </div>
     </section>
   )}
+
+  <section id="highlights" class="section highlights" aria-labelledby="highlights-title">
+    <div class="wrap">
+      <header class="highlight-head reveal">
+        <div>
+          <p class="kicker">{lead.kicker}{lead.beta && <span class="update-tag">{lead.beta.label}</span>}</p>
+          <h2 id="highlights-title">{lead.title}</h2>
+          <p class="lead">{lead.text}</p>
+        </div>
+        <ul class="points">{lead.points.map((p) => <li><Check aria-hidden="true" />{p}</li>)}</ul>
+      </header>
+      <div class="chapter-shot reveal"><Shot name={lead.shot} alt={lead.alt} sizes="(min-width: 1200px) 1200px, 100vw" /></div>
+      {lead.beta && (
+        <div class="beta-note reveal">
+          <p>{lead.beta.text}</p>
+          <a class="btn" href={`${REPO_URL}/issues/new/choose`} data-goatcounter-click="feedback-highlight">{t.feedback}<ArrowUpRight aria-hidden="true" /></a>
+        </div>
+      )}
+      {lead.more && (
+        <div class="bench bench-pair">
+          {lead.more.map((m) => (
+            <article class={`tile reveal tile-${m.shot}`}>
+              <div class="tile-text"><h3>{m.title}</h3><p>{m.text}</p></div>
+              <div class="tile-media"><Shot name={m.shot} alt={m.alt} sizes="(min-width: 1200px) 590px, (min-width: 760px) 50vw, 100vw" /></div>
+            </article>
+          ))}
+        </div>
+      )}
+      <div class="bench bench-mixed">
+        {tiles.map((b) => (
+          <article class:list={['tile reveal', b.shot ? `tile-${b.shot}` : 'tile-plain']}>
+            <div class="tile-text"><h3>{b.title}</h3><p>{b.text}</p></div>
+            {b.shot && <div class="tile-media"><Shot name={b.shot} alt={b.alt ?? ''} sizes="(min-width: 1040px) 780px, 100vw" /></div>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
 
   <section id="product" class="section section-alt" aria-labelledby="product-title">
     <div class="wrap">
