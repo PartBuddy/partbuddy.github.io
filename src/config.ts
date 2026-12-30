@@ -13,6 +13,9 @@ export const GOATCOUNTER_URL = 'https://stats.mstaggl.me';
 export const DOWNLOAD_URL = latest?.downloadUrl ?? 'https://github.com/PartBuddy/partbuddy/releases/latest';
 
 export const MAC_URL = latest?.macUrl;
+export const LINUX_URL = latest?.linuxUrl;
+// For schema.org: the systems the latest release has a download for.
+export const SYSTEMS = ['Windows', MAC_URL && 'macOS', LINUX_URL && 'Linux'].filter(Boolean).join(', ');
 
 export const REPO_URL = 'https://github.com/PartBuddy/partbuddy';
 // Star count, read once at build time like the releases (visitors make no requests); without network

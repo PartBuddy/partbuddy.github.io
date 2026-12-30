@@ -5,13 +5,14 @@ import Base from '../layouts/Base.astro';
 import Shot from './Shot.astro';
 import Brand from './Brand.astro';
 import { Download } from '@lucide/astro';
-import { RELEASED, DOWNLOAD_URL, MAC_URL, REPO_URL, latest, dateDe } from '../config';
+import { RELEASED, DOWNLOAD_URL, MAC_URL, LINUX_URL, REPO_URL, latest, dateDe } from '../config';
 import { channels, SOLIDCRAFT } from '../data/site';
 
 interface Props { lang: 'en' | 'de' }
 const { lang } = Astro.props;
 const de = lang === 'de';
 const CONTACT = 'partbuddy@gmx.at';
+const testBuilds = [MAC_URL && 'macOS', LINUX_URL && 'Linux (x86_64)'].filter(Boolean).join(de ? ' und ' : ' and ');
 
 const texts = {
   en: {
@@ -42,7 +43,7 @@ const t = de
         ['Name', 'PartBuddy (ein Wort, großes P und B)'],
         ['Was es ist', 'Eine Desktop-CAD-App für den FDM-3D-Druck mit KI-Assistent'],
         ['Preis und Lizenz', 'Kostenlos, quelloffen unter GPL-3.0'],
-        ['Plattformen', MAC_URL ? 'Windows; eine experimentelle Testversion für macOS' : 'Windows'],
+        ['Plattformen', testBuilds ? `Windows; experimentelle Testversion für ${testBuilds}` : 'Windows'],
         ...(latest ? [['Aktuelle Version', `${latest.version}, ${dateDe(latest.date)}`]] : []),
         ['CAD-Engine', `SolidCraft ${SOLIDCRAFT.version} (kostenlos, separat installiert)`],
         ['KI', 'Claude (Claude Code), ChatGPT, GitHub Copilot oder ein API-Schlüssel über OpenCode, oder ein lokales Modell (Ollama, LM Studio, vLLM)'],
@@ -70,7 +71,7 @@ const t = de
         ['Name', 'PartBuddy (one word, capital P and B)'],
         ['What it is', 'A desktop CAD app for FDM 3D printing with an AI assistant'],
         ['Price and licence', 'Free, open source under GPL-3.0'],
-        ['Platforms', MAC_URL ? 'Windows; an experimental test build for macOS' : 'Windows'],
+        ['Platforms', testBuilds ? `Windows; experimental test build for ${testBuilds}` : 'Windows'],
         ...(latest ? [['Latest version', `${latest.version}, ${latest.dateLabel}`]] : []),
         ['CAD engine', `SolidCraft ${SOLIDCRAFT.version} (free, installed separately)`],
         ['AI', 'Claude (Claude Code), ChatGPT, GitHub Copilot or an API key through OpenCode, or a local model (Ollama, LM Studio, vLLM)'],

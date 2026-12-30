@@ -4,7 +4,7 @@
 import Base from '../layouts/Base.astro';
 import Shot from './Shot.astro';
 import { ArrowRight, Check, Download, Plus } from '@lucide/astro';
-import { RELEASED, DOWNLOAD_URL, SITE_URL } from '../config';
+import { RELEASED, DOWNLOAD_URL, SITE_URL, SYSTEMS } from '../config';
 import type { Landing } from '../data/landing';
 import { landingIn } from '../data/landing.de';
 
@@ -27,7 +27,7 @@ const jsonLd = {
       description: page.description,
       inLanguage: lang,
       url: `${SITE_URL}${href(page.slug)}`,
-      about: { '@type': 'SoftwareApplication', name: 'PartBuddy', applicationCategory: 'DesignApplication', operatingSystem: 'Windows', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, url: `${SITE_URL}${de ? '/de.html' : '/'}` },
+      about: { '@type': 'SoftwareApplication', name: 'PartBuddy', applicationCategory: 'DesignApplication', operatingSystem: SYSTEMS, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, url: `${SITE_URL}${de ? '/de.html' : '/'}` },
     },
     { '@type': 'FAQPage', mainEntity: page.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
   ],
