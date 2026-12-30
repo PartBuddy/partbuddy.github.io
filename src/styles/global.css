@@ -171,6 +171,13 @@ a.eyebrow:hover { color: var(--ink); border-color: rgb(255 255 255 / 0.25); }
 }
 .update-items h3 { font-size: 1.0625rem; }
 .update-items p { margin-top: 4px; color: var(--muted); font-size: 0.9375rem; }
+.update-items:has(details) { row-gap: 4px; }
+.update-items li:has(details)::before { top: 8px; }
+.update-items summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px; padding: 6px 0; cursor: pointer; list-style: none; }
+.update-items summary::-webkit-details-marker { display: none; }
+.update-items summary svg { width: 18px; height: 18px; color: var(--muted); transition: rotate 0.2s; }
+.update-items details[open] summary svg { rotate: 45deg; }
+.update-items details p { margin: 0 0 14px; }
 @media (min-width: 960px) {
   .update-shot { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
   .update:not(.update-shot) .update-items { grid-template-columns: 1fr 1fr; column-gap: 48px; }
