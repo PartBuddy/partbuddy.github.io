@@ -21,7 +21,7 @@ export const crops: Record<string, Rect | { from: string; rect: Rect }> = {
   blocks: [320, 281, 720, 585],
   templates: [24, 470, 1392, 254],
   printready: [0, 40, 1040, 836],
-  explode: [0, 310, 1040, 430],
+  explode: [393, 310, 640, 430],
   plate: [320, 290, 720, 586],
   assembly: [320, 40, 720, 836],
   section: [320, 40, 720, 700],
