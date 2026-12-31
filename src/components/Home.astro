@@ -179,8 +179,8 @@ const ld = { '@context': ctx, '@graph': [app, faqLd] };
               aria-label={t.loopLabel}>
               {loop.map((s) => <source src={s.src} type={s.type} />)}
             </video>
-            <button type="button" class="btn loop-toggle" data-loop-toggle aria-label={t.pause} data-label-play={t.play} data-label-pause={t.pause}><Pause class="i-pause" aria-hidden="true" /><Play class="i-play" aria-hidden="true" /></button>
           </div>
+          <button type="button" class="btn loop-toggle" data-loop-toggle aria-label={t.pause} data-label-play={t.play} data-label-pause={t.pause}><Pause class="i-pause" aria-hidden="true" /><Play class="i-play" aria-hidden="true" /></button>
         </div>
       : <div class="stage">
           <Shot name="clarify" full eager class="window" sizes="(min-width: 1360px) 1300px, (min-width: 760px) 94vw, 190vw"
