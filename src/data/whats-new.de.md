@@ -12,6 +12,6 @@
 - **Teile am Gelenk ziehen:** Ist „Bewegliche Teile“ offen, zieh einen Deckel oder Schieber direkt in der Ansicht. Die Explosionsansicht zeigt jetzt jedes Teil einer großen Baugruppe und rückt enger zusammen.
 - **Kippt es um?** Bei einem Ständer oder Halter, der frei steht, rechnet der Assistent aus, wie weit er sich neigen darf, bevor er fällt, und wohin.
 - **Woher ein Maß kommt:** Ein Parameter aus einem Datenblatt verlinkt in seiner Zeile auf die Quelle. Eines, das niemand gemessen oder nachgeschlagen hat, ist als angenommen markiert, und die Druckprüfung bleibt gelb, bis du es bestätigst.
-- **Klarere Druckprüfung:** Verschobene oder gedrehte Merkmale bleiben in der Prüfung, Senkschrauben gelten nicht mehr als unerreichbar, wenn nichts im Weg ist, und die Vorlagen Gehäuse und Wandhalter öffnen ohne gelben Hinweis.
+- **Klarere Druckprüfung:** Verschobene oder gedrehte Merkmale bleiben in der Prüfung, Senkschrauben gelten nicht mehr als unerreichbar, wenn nichts im Weg ist, und die Vorlagen Gehäuse und Wandhalter öffnen ohne gelben Hinweis. Ein Deckel, den du zum Anschauen zugeklappt hast, wird trotzdem wie konstruiert geprüft und zum Drucken exportiert.
 
 Keines der Scan-Ergebnisse ist bisher probegedruckt. Sag uns, was mit deinem Scanner klappt und was nicht.
