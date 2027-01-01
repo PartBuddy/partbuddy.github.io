@@ -28,11 +28,12 @@ export const crops: Record<string, Rect | { from: string; rect: Rect }> = {
   section: [320, 40, 720, 700],
   start: [12, 50, 1416, 780],
   versions: [280, 108, 716, 595],
-  import: [0, 184, 1040, 556],
+  import: [0, 200, 1040, 540],
   export: [338, 38, 702, 690],
   model: [840, 34, 418, 688],
-  // Release 0.3.0: the lid half folded, and the check listing the hinge.
-  motion: [0, 98, 1440, 640],
+  // Release 0.3.0: the lid half folded, from below the title bar so the tabs and the view cube stay whole,
+  // and the check listing the hinge.
+  motion: [0, 40, 1440, 698],
   'motion-check': [266, 40, 774, 546],
   // Release 0.3.14: the pen cup with "Anna" engraved round its wall.
   cup: [320, 40, 720, 728],
