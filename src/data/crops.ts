@@ -39,9 +39,9 @@ export const crops: Record<string, Rect | { from: string; rect: Rect }> = {
   notes: [330, 320, 600, 440],
   // Release 0.3.19. The scans: the 3D view, without the chat. The deviation picture leads the
   // homepage at full width, so it is flatter and fits a laptop screen.
-  'scan-deviation': [320, 331, 720, 364],
-  'scan-pocket': [320, 411, 720, 390],
-  'scan-restore': [330, 313, 706, 556],
+  'scan-deviation': [320, 280, 720, 364],
+  'scan-pocket': [320, 280, 720, 390],
+  'scan-restore': [330, 316, 706, 434],
   // The context menu of two faces, and a pocket repeated on a plate: the 3D view.
   'fit-test': [328, 272, 676, 499],
   repeat: [320, 268, 720, 600],
