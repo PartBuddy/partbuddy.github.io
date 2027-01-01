@@ -9,7 +9,8 @@ export const crops: Record<string, Rect | { from: string; rect: Rect }> = {
   conversation: { from: 'research', rect: [320, 40, 1120, 690] },
   sketch: [280, 112, 880, 731],
   'sketch-chat': [1040, 102, 400, 578],
-  photo: [1040, 90, 400, 530],
+  // Ends right below the question card, like measure-sheet.
+  photo: [1040, 90, 400, 481],
   // Release 0.2.1: a second message waiting below the working assistant.
   queue: [1041, 490, 399, 150],
   research: [320, 270, 1120, 445],
@@ -27,11 +28,12 @@ export const crops: Record<string, Rect | { from: string; rect: Rect }> = {
   section: [320, 40, 720, 700],
   start: [12, 50, 1416, 780],
   versions: [280, 108, 716, 595],
-  import: [0, 184, 1040, 556],
+  import: [0, 200, 1040, 540],
   export: [338, 38, 702, 690],
   model: [840, 34, 418, 688],
-  // Release 0.3.0: the lid half folded, and the check listing the hinge.
-  motion: [0, 98, 1440, 622],
+  // Release 0.3.0: the lid half folded, from below the title bar so the tabs and the view cube stay whole,
+  // and the check listing the hinge.
+  motion: [0, 40, 1440, 698],
   'motion-check': [266, 40, 774, 546],
   // Release 0.3.14: the pen cup with "Anna" engraved round its wall.
   cup: [320, 40, 720, 728],
@@ -46,7 +48,7 @@ export const crops: Record<string, Rect | { from: string; rect: Rect }> = {
   'fit-test': [328, 272, 676, 499],
   repeat: [320, 268, 720, 600],
   // The assistant's question with its fields: the chat.
-  'measure-sheet': [1040, 82, 400, 558],
-  // The SVG editor: the dialog.
-  'svg-editor': [201, 69, 1038, 761],
+  'measure-sheet': [1040, 82, 400, 488],
+  // The SVG editor: the dialog down to the end of the drawing, without its buttons.
+  'svg-editor': [201, 69, 1038, 660],
 };
