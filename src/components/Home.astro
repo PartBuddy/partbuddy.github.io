@@ -36,6 +36,13 @@ const t = de
       clarifyAlt: 'Das PartBuddy-Fenster: Parameter, ein Gehäuse um eine Platine in der 3D-Ansicht und der Assistent fragt, wie der Deckel halten soll',
       worksWith: 'Arbeitet mit', isOut: (v: string) => 'PartBuddy ' + v + ' ist da.', get: (v: string) => v + ' holen', allChanges: 'Alle Änderungen',
       feedback: 'Rückmeldung geben',
+      standTitle: 'Vom Scan zum Ständer.',
+      standText: 'Der zusammengefügte Scan eines Controllers ging an den Chat, mit dem Wunsch nach einem einzigen geschwungenen Band. Der Assistent hat nachgefragt, seinen Plan gezeigt und den Ständer gebaut.',
+      standFacts: ['Ein durchgehender Körper mit acht Maßen, die du ändern kannst', 'Neun Minuten von der Nachricht bis zum Modell, vier Rückfragen eingerechnet', '50 × 100 × 91 mm, die Druckprüfung hat nichts gefunden'],
+      standAlt: 'Rendering: ein dunkelgrauer Controller lehnt in einem orangen Ständer aus einem geschwungenen Band, die Griffe hängen frei', standAloneAlt: 'Rendering: derselbe Ständer ohne Controller, ein Band mit kleiner Lippe vorn, hohem Bogen und flachem Fuß',
+      standNote: 'Renderings, außerhalb von PartBuddy erstellt, keine Fotos. Der Ständer ist noch nicht gedruckt, der Maßstab des Scans nicht geprüft. Der Controller ist der Scan, für das Bild geglättet, ohne Beschriftung und in den Ständer gesetzt.',
+      standFilm: 'Film: aus drei Scans eines Controllers wird in PartBuddy ein Ständer',
+      standFilmNote: 'Aufgenommen in PartBuddy, 38 Sekunden mit Ton, auf Englisch. Ein eigener Lauf, deshalb sieht der Ständer etwas anders aus als oben. Wartezeiten sind herausgeschnitten, und der Assistent hat zuerst ein paar Fragen gestellt.',
       howKicker: 'So funktioniert’s', howTitle: 'Vom Satz aufs Druckbett.', howText: 'Eine Arbeitsfläche, vier Schritte. Alles, was du siehst, ist die App, wie sie heute ist.',
       fitsH: 'Passungen je Material · Spiel je Seite, mm', fitsCols: ['Material', 'Klemmen', 'Stecken', 'Gleiten', 'Drehen', 'Überhang'],
       fitsNote: 'Die Vorgaben. Dein Drucker- und Materialprofil ändert sie.', fastenersH: 'Schrauben, Muttern und Gewindeeinsätze', insert: 'Einsatz', supportFreeH: 'Konstruiert für den Druck ohne Stützen',
@@ -57,6 +64,13 @@ const t = de
       clarifyAlt: 'The PartBuddy window: parameters, a housing around a circuit board in the 3D view, and the assistant asking how the lid should hold',
       worksWith: 'Works with', isOut: (v: string) => 'PartBuddy ' + v + ' is out.', get: (v: string) => 'Get ' + v, allChanges: 'All changes',
       feedback: 'Give feedback',
+      standTitle: 'From a scan to a stand.',
+      standText: 'The merged scan of a controller went to the chat, with the wish for a single curved band. The assistant asked what it needed to know, showed its plan and built the stand.',
+      standFacts: ['One continuous body with eight sizes you can change', 'Nine minutes from the message to the model, four questions included', '50 × 100 × 91 mm, and the print check found nothing'],
+      standAlt: 'Rendering: a dark grey controller leans in an orange stand made of one curved band, its grips hanging free', standAloneAlt: 'Rendering: the same stand without the controller, a band with a small lip in front, a high bend and a flat foot',
+      standNote: 'Renderings made outside PartBuddy, not photos. The stand has not been printed yet, and the scale of the scan has not been checked. The controller is the scan, smoothed for the picture, without its markings and set into the stand.',
+      standFilm: 'Film: three scans of a controller become a stand in PartBuddy',
+      standFilmNote: 'Recorded in PartBuddy, 38 seconds with sound. A run of its own, so the stand looks a little different from the one above. Waiting times are cut, and the assistant asked a few questions first.',
       howKicker: 'How it works', howTitle: 'From a sentence to the print bed.', howText: 'One workspace, four steps. Everything you see is the app as it is today.',
       fitsH: 'Fits per material · clearance per side, mm', fitsCols: ['Material', 'Clamp', 'Push', 'Slide', 'Turn', 'Overhang'],
       fitsNote: 'The defaults. Your printer and material profile changes them.', fastenersH: 'Screws, nuts and inserts', insert: 'Insert', supportFreeH: 'Designed to print without supports',
@@ -232,6 +246,28 @@ const ld = { '@context': ctx, '@graph': [app, faqLd] };
           <a class="btn" href={`${REPO_URL}/issues/new/choose`} data-goatcounter-click="feedback-highlight">{t.feedback}<ArrowUpRight aria-hidden="true" /></a>
         </div>
       )}
+      <article class="showcase" aria-labelledby="stand-title">
+        <header class="showcase-head reveal">
+          <div>
+            <h3 id="stand-title">{t.standTitle}</h3>
+            <p>{t.standText}</p>
+          </div>
+          <ul class="points">{t.standFacts.map((p) => <li><Check aria-hidden="true" />{p}</li>)}</ul>
+        </header>
+        <figure class="reveal">
+          <div class="showcase-pair">
+            <Shot name="stand-controller" alt={t.standAlt} sizes="(min-width: 1264px) 780px, (min-width: 760px) 64vw, 100vw" />
+            <Shot name="stand" alt={t.standAloneAlt} sizes="(min-width: 760px) 780px, 100vw" />
+          </div>
+          <figcaption>{t.standNote}</figcaption>
+        </figure>
+        {/* Linked from mails: the addresses under /film/ stay as they are. */}
+        <figure class="showcase-film reveal">
+          <video class="frame film-wide" controls playsinline preload="none" poster="/film/scan-to-stand.webp" src="/film/scan-to-stand.mp4" width="1920" height="1080" aria-label={t.standFilm}></video>
+          <video class="frame film-tall" controls playsinline preload="none" poster="/film/scan-to-stand-portrait.webp" src="/film/scan-to-stand-portrait.mp4" width="1080" height="1920" aria-label={t.standFilm}></video>
+          <figcaption>{t.standFilmNote}</figcaption>
+        </figure>
+      </article>
       {lead.more && (
         <div class="bench bench-pair">
           {lead.more.map((m) => (

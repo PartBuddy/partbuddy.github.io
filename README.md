@@ -36,7 +36,9 @@ carry their sources, recheck them when those products change their plans).
 homepage is `/de.html`; `src/layouts/Base.astro` lists the pairs (header switch, footer, hreflang), a German
 browser arriving at `/` from outside is sent to `/de.html`. Where the German words live:
 - product facts: `src/data/site-content.de.json` and the "New in" card `src/data/whats-new.de.md`, both synced
-  from the app repository like the English ones (its `tools/site-sync.mjs check` keeps them in step);
+  from the app repository like the English ones (its `tools/site-sync.mjs check` keeps them in step). The sync
+  overwrites the card for each release: copy the old one to `src/data/whats-new.de/v<version>.md` first, or the
+  German changelog shows that release in English;
 - homepage, changelog and press page: the dicts in `src/components/Home.astro`, `Changelog.astro`,
   `PressKit.astro`; hero in `src/data/site.ts`, comparison in `src/data/compare.ts` (`compareDe`);
 - landing pages: `src/data/landing.de.ts` (a new landing page needs its German entry there);

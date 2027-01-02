@@ -35,8 +35,9 @@ export const STARS: number | undefined = await fetch('https://api.github.com/rep
     return undefined;
   });
 
-// German "New in" card: site/whats-new.de.md of the app (synced), only for the version it names.
+// German "What's new" by version: site/whats-new.de.md of the app (synced, the newest release only) and
+// the older ones kept in src/data/whats-new.de/, since the sync overwrites that file. Each names its version.
 import { parseNews } from './lib/releases';
-import whatsNewDe from './data/whats-new.de.md?raw';
-export const newsDe = (version: string) => (/^<!--\s*v([\w.-]+)\s*-->/.exec(whatsNewDe)?.[1] === version ? parseNews(whatsNewDe) : undefined);
+const newsFilesDe = Object.values(import.meta.glob<string>(['./data/whats-new.de.md', './data/whats-new.de/*.md'], { query: '?raw', import: 'default', eager: true }));
+export const newsDe = (version: string) => parseNews(newsFilesDe.find((md) => /^<!--\s*v([\w.-]+)\s*-->/.exec(md)?.[1] === version) ?? null);
 export const dateDe = (iso: string) => new Date(iso).toLocaleDateString('de-AT', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
