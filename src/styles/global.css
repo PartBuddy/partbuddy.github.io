@@ -300,6 +300,10 @@ h3 { font-size: 1.125rem; letter-spacing: -0.015em; line-height: 1.3; }
 .showcase-head p { margin-top: 16px; max-width: 34em; font-size: 1.0625rem; color: var(--muted); }
 .showcase figure { margin: 0; }
 .showcase-pair { display: grid; gap: 16px; }
+.showcase .showcase-film { margin-top: clamp(28px, 3.5vw, 44px); }
+.showcase-film video { width: 100%; height: auto; }
+@media (min-width: 760px) { .film-tall { display: none; } }
+@media (max-width: 759.98px) { .film-wide { display: none; } }
 .showcase figcaption { position: relative; margin-top: 18px; max-width: 62em; font-size: 0.8125rem; color: var(--faint); }
 @media (min-width: 760px) {
   .showcase-pair { grid-template-columns: 1.85fr 1fr; }
